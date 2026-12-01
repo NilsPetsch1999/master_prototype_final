@@ -1,0 +1,7 @@
+method,rows,pk_duplicates,null_pk_rows,orphan_fk_occurrences,null_fk_occurrences,type_violations,key_integrity_valid
+reference,5123,0,0,0,0,0,True
+masked,5123,0,0,0,0,0,True
+hma,5123,138,0,0,0,0,False
+relsynth,5128,0,0,0,0,4788,True
+argn,5082,26,0,0,0,7171,False
+grdm,5136,170,0,0,0,0,False

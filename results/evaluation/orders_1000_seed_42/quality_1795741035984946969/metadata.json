@@ -1,0 +1,6 @@
+{
+  "nullability_scope": "primary keys plus explicitly supplied required columns; other nullability not verified against DDL",
+  "additional_required_columns": [],
+  "stage": "available pilot outputs before external repair; model-specific restoration differs",
+  "distribution_policy": "non-null marginals; IDs excluded from KS/TVD; no composite score"
+}

@@ -1,0 +1,378 @@
+{
+  "reference": {
+    "reference": {
+      "orders_customers": {
+        "left_rows": 10000,
+        "matched_rows": 10000,
+        "null_left_keys": 0,
+        "ambiguous_left_rows": 0,
+        "unmatched_nonnull_rows": 0,
+        "duplicate_parent_rows": 0
+      },
+      "items_products": {
+        "left_rows": 11236,
+        "matched_rows": 11236,
+        "null_left_keys": 0,
+        "ambiguous_left_rows": 0,
+        "unmatched_nonnull_rows": 0,
+        "duplicate_parent_rows": 0
+      },
+      "items_orders_customers": {
+        "left_rows": 11236,
+        "matched_rows": 11236,
+        "null_left_keys": 0,
+        "ambiguous_left_rows": 0,
+        "unmatched_nonnull_rows": 0,
+        "duplicate_parent_rows": 0
+      },
+      "orders_item_totals": {
+        "left_rows": 10000,
+        "matched_rows": 9923,
+        "null_left_keys": 0,
+        "ambiguous_left_rows": 0,
+        "unmatched_nonnull_rows": 77,
+        "duplicate_parent_rows": 0
+      },
+      "orders_payment_totals": {
+        "left_rows": 9923,
+        "matched_rows": 9923,
+        "null_left_keys": 0,
+        "ambiguous_left_rows": 0,
+        "unmatched_nonnull_rows": 0,
+        "duplicate_parent_rows": 0
+      },
+      "order_totals_final": {
+        "matched_rows": 9923,
+        "orders_rows": 10000
+      }
+    },
+    "candidate": {
+      "orders_customers": {
+        "left_rows": 10000,
+        "matched_rows": 10000,
+        "null_left_keys": 0,
+        "ambiguous_left_rows": 0,
+        "unmatched_nonnull_rows": 0,
+        "duplicate_parent_rows": 0
+      },
+      "items_products": {
+        "left_rows": 11236,
+        "matched_rows": 11236,
+        "null_left_keys": 0,
+        "ambiguous_left_rows": 0,
+        "unmatched_nonnull_rows": 0,
+        "duplicate_parent_rows": 0
+      },
+      "items_orders_customers": {
+        "left_rows": 11236,
+        "matched_rows": 11236,
+        "null_left_keys": 0,
+        "ambiguous_left_rows": 0,
+        "unmatched_nonnull_rows": 0,
+        "duplicate_parent_rows": 0
+      },
+      "orders_item_totals": {
+        "left_rows": 10000,
+        "matched_rows": 9923,
+        "null_left_keys": 0,
+        "ambiguous_left_rows": 0,
+        "unmatched_nonnull_rows": 77,
+        "duplicate_parent_rows": 0
+      },
+      "orders_payment_totals": {
+        "left_rows": 9923,
+        "matched_rows": 9923,
+        "null_left_keys": 0,
+        "ambiguous_left_rows": 0,
+        "unmatched_nonnull_rows": 0,
+        "duplicate_parent_rows": 0
+      },
+      "order_totals_final": {
+        "matched_rows": 9923,
+        "orders_rows": 10000
+      }
+    }
+  },
+  "relsynth_combined": {
+    "reference": {
+      "orders_customers": {
+        "left_rows": 10000,
+        "matched_rows": 10000,
+        "null_left_keys": 0,
+        "ambiguous_left_rows": 0,
+        "unmatched_nonnull_rows": 0,
+        "duplicate_parent_rows": 0
+      },
+      "items_products": {
+        "left_rows": 11236,
+        "matched_rows": 11236,
+        "null_left_keys": 0,
+        "ambiguous_left_rows": 0,
+        "unmatched_nonnull_rows": 0,
+        "duplicate_parent_rows": 0
+      },
+      "items_orders_customers": {
+        "left_rows": 11236,
+        "matched_rows": 11236,
+        "null_left_keys": 0,
+        "ambiguous_left_rows": 0,
+        "unmatched_nonnull_rows": 0,
+        "duplicate_parent_rows": 0
+      },
+      "orders_item_totals": {
+        "left_rows": 10000,
+        "matched_rows": 9923,
+        "null_left_keys": 0,
+        "ambiguous_left_rows": 0,
+        "unmatched_nonnull_rows": 77,
+        "duplicate_parent_rows": 0
+      },
+      "orders_payment_totals": {
+        "left_rows": 9923,
+        "matched_rows": 9923,
+        "null_left_keys": 0,
+        "ambiguous_left_rows": 0,
+        "unmatched_nonnull_rows": 0,
+        "duplicate_parent_rows": 0
+      },
+      "order_totals_final": {
+        "matched_rows": 9923,
+        "orders_rows": 10000
+      }
+    },
+    "candidate": {
+      "orders_customers": {
+        "left_rows": 10000,
+        "matched_rows": 10000,
+        "null_left_keys": 0,
+        "ambiguous_left_rows": 0,
+        "unmatched_nonnull_rows": 0,
+        "duplicate_parent_rows": 0
+      },
+      "items_products": {
+        "left_rows": 11188,
+        "matched_rows": 11188,
+        "null_left_keys": 0,
+        "ambiguous_left_rows": 0,
+        "unmatched_nonnull_rows": 0,
+        "duplicate_parent_rows": 0
+      },
+      "items_orders_customers": {
+        "left_rows": 11188,
+        "matched_rows": 11188,
+        "null_left_keys": 0,
+        "ambiguous_left_rows": 0,
+        "unmatched_nonnull_rows": 0,
+        "duplicate_parent_rows": 0
+      },
+      "orders_item_totals": {
+        "left_rows": 10000,
+        "matched_rows": 9920,
+        "null_left_keys": 0,
+        "ambiguous_left_rows": 0,
+        "unmatched_nonnull_rows": 80,
+        "duplicate_parent_rows": 0
+      },
+      "orders_payment_totals": {
+        "left_rows": 9920,
+        "matched_rows": 9920,
+        "null_left_keys": 0,
+        "ambiguous_left_rows": 0,
+        "unmatched_nonnull_rows": 0,
+        "duplicate_parent_rows": 0
+      },
+      "order_totals_final": {
+        "matched_rows": 9920,
+        "orders_rows": 10000
+      }
+    }
+  },
+  "hma_categorical": {
+    "reference": {
+      "orders_customers": {
+        "left_rows": 10000,
+        "matched_rows": 10000,
+        "null_left_keys": 0,
+        "ambiguous_left_rows": 0,
+        "unmatched_nonnull_rows": 0,
+        "duplicate_parent_rows": 0
+      },
+      "items_products": {
+        "left_rows": 11236,
+        "matched_rows": 11236,
+        "null_left_keys": 0,
+        "ambiguous_left_rows": 0,
+        "unmatched_nonnull_rows": 0,
+        "duplicate_parent_rows": 0
+      },
+      "items_orders_customers": {
+        "left_rows": 11236,
+        "matched_rows": 11236,
+        "null_left_keys": 0,
+        "ambiguous_left_rows": 0,
+        "unmatched_nonnull_rows": 0,
+        "duplicate_parent_rows": 0
+      },
+      "orders_item_totals": {
+        "left_rows": 10000,
+        "matched_rows": 9923,
+        "null_left_keys": 0,
+        "ambiguous_left_rows": 0,
+        "unmatched_nonnull_rows": 77,
+        "duplicate_parent_rows": 0
+      },
+      "orders_payment_totals": {
+        "left_rows": 9923,
+        "matched_rows": 9923,
+        "null_left_keys": 0,
+        "ambiguous_left_rows": 0,
+        "unmatched_nonnull_rows": 0,
+        "duplicate_parent_rows": 0
+      },
+      "order_totals_final": {
+        "matched_rows": 9923,
+        "orders_rows": 10000
+      }
+    },
+    "candidate": {
+      "orders_customers": {
+        "left_rows": 10000,
+        "matched_rows": 10000,
+        "null_left_keys": 0,
+        "ambiguous_left_rows": 0,
+        "unmatched_nonnull_rows": 0,
+        "duplicate_parent_rows": 0
+      },
+      "items_products": {
+        "left_rows": 11236,
+        "matched_rows": 11236,
+        "null_left_keys": 0,
+        "ambiguous_left_rows": 0,
+        "unmatched_nonnull_rows": 0,
+        "duplicate_parent_rows": 0
+      },
+      "items_orders_customers": {
+        "left_rows": 11236,
+        "matched_rows": 11236,
+        "null_left_keys": 0,
+        "ambiguous_left_rows": 0,
+        "unmatched_nonnull_rows": 0,
+        "duplicate_parent_rows": 0
+      },
+      "orders_item_totals": {
+        "left_rows": 10000,
+        "matched_rows": 9041,
+        "null_left_keys": 0,
+        "ambiguous_left_rows": 0,
+        "unmatched_nonnull_rows": 959,
+        "duplicate_parent_rows": 0
+      },
+      "orders_payment_totals": {
+        "left_rows": 9041,
+        "matched_rows": 9041,
+        "null_left_keys": 0,
+        "ambiguous_left_rows": 0,
+        "unmatched_nonnull_rows": 0,
+        "duplicate_parent_rows": 0
+      },
+      "order_totals_final": {
+        "matched_rows": 9041,
+        "orders_rows": 10000
+      }
+    }
+  },
+  "grdm_linear": {
+    "reference": {
+      "orders_customers": {
+        "left_rows": 10000,
+        "matched_rows": 10000,
+        "null_left_keys": 0,
+        "ambiguous_left_rows": 0,
+        "unmatched_nonnull_rows": 0,
+        "duplicate_parent_rows": 0
+      },
+      "items_products": {
+        "left_rows": 11236,
+        "matched_rows": 11236,
+        "null_left_keys": 0,
+        "ambiguous_left_rows": 0,
+        "unmatched_nonnull_rows": 0,
+        "duplicate_parent_rows": 0
+      },
+      "items_orders_customers": {
+        "left_rows": 11236,
+        "matched_rows": 11236,
+        "null_left_keys": 0,
+        "ambiguous_left_rows": 0,
+        "unmatched_nonnull_rows": 0,
+        "duplicate_parent_rows": 0
+      },
+      "orders_item_totals": {
+        "left_rows": 10000,
+        "matched_rows": 9923,
+        "null_left_keys": 0,
+        "ambiguous_left_rows": 0,
+        "unmatched_nonnull_rows": 77,
+        "duplicate_parent_rows": 0
+      },
+      "orders_payment_totals": {
+        "left_rows": 9923,
+        "matched_rows": 9923,
+        "null_left_keys": 0,
+        "ambiguous_left_rows": 0,
+        "unmatched_nonnull_rows": 0,
+        "duplicate_parent_rows": 0
+      },
+      "order_totals_final": {
+        "matched_rows": 9923,
+        "orders_rows": 10000
+      }
+    },
+    "candidate": {
+      "orders_customers": {
+        "left_rows": 10000,
+        "matched_rows": 10000,
+        "null_left_keys": 0,
+        "ambiguous_left_rows": 0,
+        "unmatched_nonnull_rows": 0,
+        "duplicate_parent_rows": 0
+      },
+      "items_products": {
+        "left_rows": 11262,
+        "matched_rows": 11262,
+        "null_left_keys": 0,
+        "ambiguous_left_rows": 0,
+        "unmatched_nonnull_rows": 0,
+        "duplicate_parent_rows": 0
+      },
+      "items_orders_customers": {
+        "left_rows": 11262,
+        "matched_rows": 11262,
+        "null_left_keys": 0,
+        "ambiguous_left_rows": 0,
+        "unmatched_nonnull_rows": 0,
+        "duplicate_parent_rows": 0
+      },
+      "orders_item_totals": {
+        "left_rows": 10000,
+        "matched_rows": 9902,
+        "null_left_keys": 0,
+        "ambiguous_left_rows": 0,
+        "unmatched_nonnull_rows": 98,
+        "duplicate_parent_rows": 0
+      },
+      "orders_payment_totals": {
+        "left_rows": 9902,
+        "matched_rows": 9902,
+        "null_left_keys": 0,
+        "ambiguous_left_rows": 0,
+        "unmatched_nonnull_rows": 0,
+        "duplicate_parent_rows": 0
+      },
+      "order_totals_final": {
+        "matched_rows": 9902,
+        "orders_rows": 10000
+      }
+    }
+  }
+}

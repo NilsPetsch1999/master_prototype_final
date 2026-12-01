@@ -1,0 +1,459 @@
+﻿{
+ "command": "settings",
+ "version": "2.2.0",
+ "settings": {
+  "seed": {
+   "value": 42,
+   "source": "spec"
+  },
+  "posterior.mode": {
+   "value": "draw",
+   "source": "default"
+  },
+  "posterior.datasets": {
+   "value": 1,
+   "source": "default"
+  },
+  "posterior.sample_seed": {
+   "value": null,
+   "source": "default"
+  },
+  "scale.default": {
+   "value": 1.0,
+   "source": "spec"
+  },
+  "scale.tables": {
+   "value": {},
+   "source": "default"
+  },
+  "segments.default_cap": {
+   "value": 8,
+   "source": "default"
+  },
+  "segments.min_rows_per_segment": {
+   "value": 20,
+   "source": "default"
+  },
+  "segments.tables": {
+   "value": {},
+   "source": "default"
+  },
+  "segments.stratify": {
+   "value": "auto",
+   "source": "default"
+  },
+  "segments.stratify_max_levels": {
+   "value": 20,
+   "source": "default"
+  },
+  "segments.stratify_max_cells": {
+   "value": 50000000.0,
+   "source": "default"
+  },
+  "segments.attribute_strata": {
+   "value": "auto",
+   "source": "default"
+  },
+  "segments.tie_headers": {
+   "value": true,
+   "source": "default"
+  },
+  "segments.copied_budget_cells": {
+   "value": 20000000.0,
+   "source": "default"
+  },
+  "gibbs.iterations": {
+   "value": 120,
+   "source": "default"
+  },
+  "gibbs.final_iterations": {
+   "value": 30,
+   "source": "default"
+  },
+  "gibbs.max_final_iterations": {
+   "value": 120,
+   "source": "default"
+  },
+  "gibbs.rhat_target": {
+   "value": 1.1,
+   "source": "default"
+  },
+  "gibbs.chains": {
+   "value": 1,
+   "source": "default"
+  },
+  "gibbs.merge": {
+   "value": true,
+   "source": "default"
+  },
+  "copula.mode": {
+   "value": "rank",
+   "source": "default"
+  },
+  "copula.sample_rows": {
+   "value": 1500,
+   "source": "default"
+  },
+  "copula.iterations": {
+   "value": 120,
+   "source": "default"
+  },
+  "copula.max_iterations": {
+   "value": 3000,
+   "source": "default"
+  },
+  "copula.rhat_target": {
+   "value": 1.1,
+   "source": "default"
+  },
+  "copula.burn_in": {
+   "value": 60,
+   "source": "default"
+  },
+  "copula.lkj_eta": {
+   "value": 2.0,
+   "source": "default"
+  },
+  "copula.grid": {
+   "value": 64,
+   "source": "default"
+  },
+  "copula.min_rows": {
+   "value": 80,
+   "source": "default"
+  },
+  "copula.pooled_cells": {
+   "value": 1000000.0,
+   "source": "default"
+  },
+  "copula.mh_steps": {
+   "value": 15,
+   "source": "default"
+  },
+  "copula.mcse_z": {
+   "value": 0.01,
+   "source": "default"
+  },
+  "marginals.bayesian_bootstrap": {
+   "value": true,
+   "source": "default"
+  },
+  "marginals.dirichlet_prior": {
+   "value": 0.25,
+   "source": "default"
+  },
+  "marginals.max_levels": {
+   "value": 200,
+   "source": "default"
+  },
+  "marginals.tail_trim": {
+   "value": 0.0,
+   "source": "default"
+  },
+  "marginals.min_dependence_rows": {
+   "value": 5,
+   "source": "default"
+  },
+  "marginals.fd_bf": {
+   "value": 100.0,
+   "source": "default"
+  },
+  "marginals.joint_max_levels": {
+   "value": 64,
+   "source": "default"
+  },
+  "marginals.joint_min_cramers_v": {
+   "value": 0.3,
+   "source": "default"
+  },
+  "marginals.discrete_int_max": {
+   "value": 30,
+   "source": "default"
+  },
+  "marginals.max_obs": {
+   "value": 20000,
+   "source": "default"
+  },
+  "marginals.fd_sample_rows": {
+   "value": 50000,
+   "source": "default"
+  },
+  "marginals.segment_prior_rows": {
+   "value": 0.0,
+   "source": "default"
+  },
+  "facts.min_group_rows": {
+   "value": 30,
+   "source": "default"
+  },
+  "facts.frailty": {
+   "value": "auto",
+   "source": "default"
+  },
+  "facts.frailty_threshold": {
+   "value": 1.5,
+   "source": "default"
+  },
+  "facts.pairs": {
+   "value": "auto",
+   "source": "default"
+  },
+  "facts.multiplicity": {
+   "value": "auto",
+   "source": "default"
+  },
+  "facts.count_model": {
+   "value": "auto",
+   "source": "default"
+  },
+  "facts.count_model_bf": {
+   "value": 100.0,
+   "source": "default"
+  },
+  "facts.group_fallback": {
+   "value": "auto",
+   "source": "default"
+  },
+  "facts.link_degree": {
+   "value": "auto",
+   "source": "default"
+  },
+  "facts.link_degree_min_rows": {
+   "value": 50.0,
+   "source": "default"
+  },
+  "facts.frailty_min_rows": {
+   "value": 30,
+   "source": "default"
+  },
+  "facts.occupancy_z": {
+   "value": -4.0,
+   "source": "default"
+  },
+  "facts.occupancy_min_expected": {
+   "value": 10.0,
+   "source": "default"
+  },
+  "facts.dp_count_sweeps": {
+   "value": 30,
+   "source": "default"
+  },
+  "structure.structural_prior": {
+   "value": 0.9,
+   "source": "default"
+  },
+  "structure.structural_pooling": {
+   "value": 3.0,
+   "source": "default"
+  },
+  "structure.beta_prior": {
+   "value": 0.5,
+   "source": "default"
+  },
+  "structure.conditional_inclusion": {
+   "value": "auto",
+   "source": "default"
+  },
+  "structure.inclusion_min_expected": {
+   "value": 10.0,
+   "source": "default"
+  },
+  "structure.participation": {
+   "value": "auto",
+   "source": "default"
+  },
+  "uniqueness.mh_sweeps": {
+   "value": 20,
+   "source": "default"
+  },
+  "uniqueness.grain": {
+   "value": "auto",
+   "source": "default"
+  },
+  "uniqueness.rake_rounds": {
+   "value": 3,
+   "source": "default"
+  },
+  "trees.max_depth": {
+   "value": "auto",
+   "source": "default"
+  },
+  "trees.frailty": {
+   "value": "auto",
+   "source": "default"
+  },
+  "text.order": {
+   "value": 3,
+   "source": "default"
+  },
+  "text.min_token_rows": {
+   "value": 3,
+   "source": "default"
+  },
+  "text.max_copy_ngram": {
+   "value": 8,
+   "source": "default"
+  },
+  "text.backoff_strength": {
+   "value": 2.0,
+   "source": "default"
+  },
+  "text.max_retries": {
+   "value": 30,
+   "source": "default"
+  },
+  "rules.max_rejection_rounds": {
+   "value": 25,
+   "source": "default"
+  },
+  "rules.rake_max_levels": {
+   "value": 50,
+   "source": "default"
+  },
+  "rules.rake_max_cells": {
+   "value": 2000,
+   "source": "default"
+  },
+  "repair.pair_tries": {
+   "value": 200,
+   "source": "default"
+  },
+  "repair.constraint_rounds": {
+   "value": 200,
+   "source": "default"
+  },
+  "repair.thin_rounds": {
+   "value": 200,
+   "source": "default"
+  },
+  "repair.tree_redraws": {
+   "value": 40,
+   "source": "default"
+  },
+  "repair.unique_code_rounds": {
+   "value": 50,
+   "source": "default"
+  },
+  "repair.participation_rounds": {
+   "value": 4,
+   "source": "default"
+  },
+  "repair.occupancy_rounds": {
+   "value": 20,
+   "source": "default"
+  },
+  "detection.group_effect_share": {
+   "value": 0.95,
+   "source": "default"
+  },
+  "detection.scd_stable_share": {
+   "value": 0.99,
+   "source": "default"
+  },
+  "detection.scd_max_versions": {
+   "value": 50,
+   "source": "default"
+  },
+  "evaluation.thresholds": {
+   "value": {},
+   "source": "default"
+  },
+  "evaluation.assoc_max_rows": {
+   "value": 20000,
+   "source": "default"
+  },
+  "evaluation.discriminator_rows": {
+   "value": 5000,
+   "source": "default"
+  },
+  "evaluation.privacy_check": {
+   "value": true,
+   "source": "default"
+  },
+  "evaluation.privacy_check_people": {
+   "value": 3000,
+   "source": "default"
+  },
+  "per_table": {
+   "value": {},
+   "source": "default"
+  },
+  "settings_file": {
+   "value": null,
+   "source": "default"
+  },
+  "privacy.suppress_small_counts": {
+   "value": 5,
+   "source": "default"
+  },
+  "privacy.dp": {
+   "value": null,
+   "source": "default"
+  },
+  "privacy.near_copy": {
+   "value": "off",
+   "source": "default"
+  },
+  "privacy.near_copy_ratio": {
+   "value": 1.0,
+   "source": "default"
+  },
+  "privacy.near_copy_rounds": {
+   "value": 20,
+   "source": "default"
+  },
+  "privacy.near_copy_max_rows": {
+   "value": 20000,
+   "source": "default"
+  },
+  "pushdown.mode": {
+   "value": "auto",
+   "source": "default"
+  },
+  "pushdown.min_rows": {
+   "value": 1000000,
+   "source": "default"
+  },
+  "pushdown.sample_rows": {
+   "value": 500000,
+   "source": "default"
+  },
+  "generator": {
+   "value": "copula",
+   "source": "default"
+  },
+  "compute.preset": {
+   "value": "cpu",
+   "source": "default"
+  },
+  "compute.file": {
+   "value": null,
+   "source": "default"
+  },
+  "compute.overrides": {
+   "value": {},
+   "source": "default"
+  },
+  "runtime.executor": {
+   "value": "none",
+   "source": "default"
+  },
+  "runtime.workers": {
+   "value": null,
+   "source": "default"
+  },
+  "runtime.partition_rows": {
+   "value": 1000000,
+   "source": "default"
+  },
+  "runtime.start": {
+   "value": null,
+   "source": "default"
+  },
+  "runtime.master": {
+   "value": null,
+   "source": "default"
+  }
+ },
+ "exit_code": 0
+}

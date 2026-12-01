@@ -1,0 +1,6 @@
+method,rows,pk_duplicates,null_pk_rows,orphan_fk_occurrences,null_fk_occurrences,type_violations,compatible,lossless_conversion,precision_adjustment,identifier_remapping,out_of_range,invalid_value,null_allowed,null_constraint_violation,reference_present_scenarios,covered_reference_scenarios,key_integrity_valid
+reference,230202,0,0,0,0,0,1346711,148872,0,0,0,0,4001,0,17,17,True
+masked,230202,0,0,0,0,0,1346711,148872,0,0,0,0,4001,0,17,17,True
+relsynth,229836,0,0,0,0,239898,1019564,233512,239898,0,0,0,4122,0,17,17,True
+argn,230817,77,0,0,0,337855,1055195,107038,0,337855,0,0,3785,0,17,16,False
+grdm,229282,7759,0,0,0,0,1489857,0,0,0,0,0,3363,0,17,15,False

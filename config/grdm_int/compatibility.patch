@@ -1,0 +1,24 @@
+diff --git a/rdbdiff/random_graph_sampler.py b/rdbdiff/random_graph_sampler.py
+index f113236..db489b2 100644
+--- a/rdbdiff/random_graph_sampler.py
++++ b/rdbdiff/random_graph_sampler.py
+@@ -212,7 +212,7 @@ class RandomGraphSampler:
+                         if fkeys_sampled_all is None:
+                             fkeys_sampled_all = fkeys_sampled
+                         else:
+-                            fkeys_sampled_all = np.concat(
++                            fkeys_sampled_all = np.concatenate(
+                                 (fkeys_sampled_all, fkeys_sampled), axis=0
+                             )
+                         # TODO: if not unique in the real data, skip next line
+@@ -276,8 +276,8 @@ class RandomGraphSampler:
+                     self.real_table_to_structure[parent][f"{parent}_id"], parent_ids
+                 )
+                 if len(parent_ids_zero_in_degree) > 0:
+-                    parent_ids = np.concat((parent_ids, parent_ids_zero_in_degree))
+-                    in_degrees = np.concat(
++                    parent_ids = np.concatenate((parent_ids, parent_ids_zero_in_degree))
++                    in_degrees = np.concatenate(
+                         (in_degrees, np.zeros_like(parent_ids_zero_in_degree))
+                     )
+ 

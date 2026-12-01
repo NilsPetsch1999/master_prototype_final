@@ -1,0 +1,31 @@
+{
+    "data": {
+        "dataset_name": "olist_int_orders_1000_seed_42",
+        "data_path": "/mnt/c/Master-Thesis-Prototype/master_prototype/config/grdm_int/orders_1000_seed_42/training_data",
+        "dimension_tables": []
+    },
+    "model": {
+        "gnn_aggr": "sum",
+        "d_layers": [
+            512,
+            1024,
+            512
+        ],
+        "dropout": 0.0,
+        "dim_t": 128
+    },
+    "diffusion": {
+        "num_timesteps": 500,
+        "gaussian_loss_type": "mse",
+        "scheduler": "linear"
+    },
+    "trainer": {
+        "lr": 0.0006,
+        "weight_decay": 1e-05,
+        "steps": 5000
+    },
+    "sampler": {
+        "sample_batch_size": 1024,
+        "size_multiplier": 1.0
+    }
+}

@@ -1,0 +1,305 @@
+{
+  "name": "olist_argn_int_1000_product_context",
+  "description": "Olist relational integer pilot",
+  "random_state": 42,
+  "tables": [
+    {
+      "name": "customers",
+      "source_connector_id": "e54e2d67-e3d2-4890-a363-710a90387833",
+      "location": "/home/nils/mostlyai/connectors/e54e2d67-e3d2-4890-a363-710a90387833/data.parquet",
+      "data": null,
+      "tabular_model_configuration": {
+        "model": "MOSTLY_AI/Medium",
+        "max_sample_size": null,
+        "batch_size": null,
+        "gradient_accumulation_steps": null,
+        "max_training_time": 10.0,
+        "max_epochs": 100.0,
+        "max_sequence_window": 100,
+        "enable_flexible_generation": true,
+        "value_protection": false,
+        "rare_category_replacement_method": "CONSTANT",
+        "differential_privacy": null,
+        "compute": null,
+        "enable_model_report": true
+      },
+      "language_model_configuration": null,
+      "primary_key": "customer_id",
+      "foreign_keys": null,
+      "columns": [
+        {
+          "name": "customer_id",
+          "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+        },
+        {
+          "name": "customer_unique_id",
+          "model_encoding_type": "TABULAR_CATEGORICAL"
+        },
+        {
+          "name": "customer_zip_code_prefix",
+          "model_encoding_type": "TABULAR_CATEGORICAL"
+        },
+        {
+          "name": "customer_city",
+          "model_encoding_type": "TABULAR_CATEGORICAL"
+        },
+        {
+          "name": "customer_state",
+          "model_encoding_type": "TABULAR_CATEGORICAL"
+        }
+      ]
+    },
+    {
+      "name": "orders",
+      "source_connector_id": "fc664c88-a9fd-4062-a399-31ee8b0fc3b2",
+      "location": "/home/nils/mostlyai/connectors/fc664c88-a9fd-4062-a399-31ee8b0fc3b2/data.parquet",
+      "data": null,
+      "tabular_model_configuration": {
+        "model": "MOSTLY_AI/Medium",
+        "max_sample_size": null,
+        "batch_size": null,
+        "gradient_accumulation_steps": null,
+        "max_training_time": 10.0,
+        "max_epochs": 100.0,
+        "max_sequence_window": 100,
+        "enable_flexible_generation": true,
+        "value_protection": false,
+        "rare_category_replacement_method": "CONSTANT",
+        "differential_privacy": null,
+        "compute": null,
+        "enable_model_report": true
+      },
+      "language_model_configuration": null,
+      "primary_key": "order_id",
+      "foreign_keys": [
+        {
+          "column": "customer_id",
+          "referenced_table": "customers",
+          "is_context": true
+        }
+      ],
+      "columns": [
+        {
+          "name": "order_id",
+          "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+        },
+        {
+          "name": "customer_id",
+          "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+        },
+        {
+          "name": "order_status",
+          "model_encoding_type": "TABULAR_CATEGORICAL"
+        },
+        {
+          "name": "order_purchase_timestamp",
+          "model_encoding_type": "TABULAR_DATETIME"
+        },
+        {
+          "name": "order_approved_at",
+          "model_encoding_type": "TABULAR_DATETIME"
+        },
+        {
+          "name": "order_delivered_carrier_date",
+          "model_encoding_type": "TABULAR_DATETIME"
+        },
+        {
+          "name": "order_delivered_customer_date",
+          "model_encoding_type": "TABULAR_DATETIME"
+        },
+        {
+          "name": "order_estimated_delivery_date",
+          "model_encoding_type": "TABULAR_DATETIME"
+        }
+      ]
+    },
+    {
+      "name": "products",
+      "source_connector_id": "fba9975e-b310-4f27-999e-3307227ca0e7",
+      "location": "/home/nils/mostlyai/connectors/fba9975e-b310-4f27-999e-3307227ca0e7/data.parquet",
+      "data": null,
+      "tabular_model_configuration": {
+        "model": "MOSTLY_AI/Medium",
+        "max_sample_size": null,
+        "batch_size": null,
+        "gradient_accumulation_steps": null,
+        "max_training_time": 10.0,
+        "max_epochs": 100.0,
+        "max_sequence_window": 100,
+        "enable_flexible_generation": true,
+        "value_protection": false,
+        "rare_category_replacement_method": "CONSTANT",
+        "differential_privacy": null,
+        "compute": null,
+        "enable_model_report": true
+      },
+      "language_model_configuration": null,
+      "primary_key": "product_id",
+      "foreign_keys": null,
+      "columns": [
+        {
+          "name": "product_id",
+          "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+        },
+        {
+          "name": "product_category_name",
+          "model_encoding_type": "TABULAR_CATEGORICAL"
+        },
+        {
+          "name": "product_name_lenght",
+          "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+        },
+        {
+          "name": "product_description_lenght",
+          "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+        },
+        {
+          "name": "product_photos_qty",
+          "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+        },
+        {
+          "name": "product_weight_g",
+          "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+        },
+        {
+          "name": "product_length_cm",
+          "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+        },
+        {
+          "name": "product_height_cm",
+          "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+        },
+        {
+          "name": "product_width_cm",
+          "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+        }
+      ]
+    },
+    {
+      "name": "order_items",
+      "source_connector_id": "365519b2-8122-4d08-a766-d8adb7974758",
+      "location": "/home/nils/mostlyai/connectors/365519b2-8122-4d08-a766-d8adb7974758/data.parquet",
+      "data": null,
+      "tabular_model_configuration": {
+        "model": "MOSTLY_AI/Medium",
+        "max_sample_size": null,
+        "batch_size": null,
+        "gradient_accumulation_steps": null,
+        "max_training_time": 10.0,
+        "max_epochs": 100.0,
+        "max_sequence_window": 100,
+        "enable_flexible_generation": true,
+        "value_protection": false,
+        "rare_category_replacement_method": "CONSTANT",
+        "differential_privacy": null,
+        "compute": null,
+        "enable_model_report": true
+      },
+      "language_model_configuration": null,
+      "primary_key": "synthetic_item_id",
+      "foreign_keys": [
+        {
+          "column": "order_id",
+          "referenced_table": "orders",
+          "is_context": false
+        },
+        {
+          "column": "product_id",
+          "referenced_table": "products",
+          "is_context": true
+        }
+      ],
+      "columns": [
+        {
+          "name": "synthetic_item_id",
+          "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+        },
+        {
+          "name": "order_id",
+          "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+        },
+        {
+          "name": "product_id",
+          "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+        },
+        {
+          "name": "order_item_id",
+          "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+        },
+        {
+          "name": "seller_id",
+          "model_encoding_type": "TABULAR_CATEGORICAL"
+        },
+        {
+          "name": "shipping_limit_date",
+          "model_encoding_type": "TABULAR_DATETIME"
+        },
+        {
+          "name": "price",
+          "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+        },
+        {
+          "name": "freight_value",
+          "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+        }
+      ]
+    },
+    {
+      "name": "order_payments",
+      "source_connector_id": "1b64bcd2-ae73-4700-9e34-0eef6754795e",
+      "location": "/home/nils/mostlyai/connectors/1b64bcd2-ae73-4700-9e34-0eef6754795e/data.parquet",
+      "data": null,
+      "tabular_model_configuration": {
+        "model": "MOSTLY_AI/Medium",
+        "max_sample_size": null,
+        "batch_size": null,
+        "gradient_accumulation_steps": null,
+        "max_training_time": 10.0,
+        "max_epochs": 100.0,
+        "max_sequence_window": 100,
+        "enable_flexible_generation": true,
+        "value_protection": false,
+        "rare_category_replacement_method": "CONSTANT",
+        "differential_privacy": null,
+        "compute": null,
+        "enable_model_report": true
+      },
+      "language_model_configuration": null,
+      "primary_key": "synthetic_payment_id",
+      "foreign_keys": [
+        {
+          "column": "order_id",
+          "referenced_table": "orders",
+          "is_context": true
+        }
+      ],
+      "columns": [
+        {
+          "name": "synthetic_payment_id",
+          "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+        },
+        {
+          "name": "order_id",
+          "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+        },
+        {
+          "name": "payment_sequential",
+          "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+        },
+        {
+          "name": "payment_type",
+          "model_encoding_type": "TABULAR_CATEGORICAL"
+        },
+        {
+          "name": "payment_installments",
+          "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+        },
+        {
+          "name": "payment_value",
+          "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+        }
+      ]
+    }
+  ],
+  "constraints": null
+}

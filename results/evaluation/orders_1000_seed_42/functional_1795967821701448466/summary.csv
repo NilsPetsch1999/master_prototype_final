@@ -1,0 +1,7 @@
+method,rows,pk_duplicates,null_pk_rows,orphan_fk_occurrences,null_fk_occurrences,type_violations,compatible,lossless_conversion,precision_adjustment,identifier_remapping,out_of_range,invalid_value,null_allowed,null_constraint_violation,reference_present_scenarios,covered_reference_scenarios,key_integrity_valid
+reference,5123,0,0,0,0,0,28028,6512,0,0,0,0,85,0,15,15,True
+relsynth_baseline,5128,0,0,0,0,4788,24864,4907,4788,0,0,0,85,0,15,13,True
+relsynth_categorical,5088,0,0,0,0,4803,24624,4861,4803,0,0,0,88,0,15,14,True
+relsynth_occupancy,4999,0,0,0,0,4823,24076,4808,4823,0,0,0,100,0,15,14,True
+relsynth_combined,5047,0,0,0,0,4784,24412,4862,4784,0,0,0,61,0,15,14,True
+relsynth_combined_rejection,5074,0,0,0,0,4784,24559,4874,4784,0,0,0,61,0,15,14,True

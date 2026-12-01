@@ -1,0 +1,5 @@
+method,rows,pk_duplicates,null_pk_rows,orphan_fk_occurrences,null_fk_occurrences,type_violations,compatible,lossless_conversion,precision_adjustment,identifier_remapping,out_of_range,invalid_value,null_allowed,null_constraint_violation,reference_present_scenarios,covered_reference_scenarios,key_integrity_valid
+reference,5123,0,0,0,0,0,28028,6512,0,0,0,0,85,0,15,15,True
+argn_baseline,5082,26,0,0,0,7171,25001,2089,0,7171,0,0,67,0,15,14,False
+argn_discrete,5082,26,0,0,0,7171,25001,2089,0,7171,0,0,67,0,15,14,False
+argn_product_context,5171,178,0,0,0,7371,25358,2200,0,7371,0,0,66,0,15,14,False

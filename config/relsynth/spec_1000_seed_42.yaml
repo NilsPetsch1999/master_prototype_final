@@ -1,0 +1,217 @@
+ir_version: '2.0'
+name: draft
+source:
+  kind: parquet
+  path: ../../data/prepared/orders_1000_seed_42
+target:
+  kind: csv
+  path: synthetic
+entities:
+  customers:
+    attributes:
+      customer_id:
+        kind: id
+      customer_unique_id:
+        kind: pii
+        privacy:
+          role: direct_identifier
+        synthesis:
+          pii:
+            generator: pattern
+      customer_zip_code_prefix:
+        kind: pii
+        privacy:
+          role: direct_identifier
+        synthesis:
+          pii:
+            generator: pattern
+      customer_city:
+        kind: text
+      customer_state:
+        kind: categorical
+    keys:
+    - attributes:
+      - customer_id
+      primary: true
+  order_items:
+    role: fact
+    attributes:
+      order_id:
+        kind: id
+      order_item_id:
+        kind: integer
+      product_id:
+        kind: id
+      seller_id:
+        kind: categorical
+      shipping_limit_date:
+        kind: datetime
+      price:
+        kind: float
+      freight_value:
+        kind: float
+    time:
+      event_time: shipping_limit_date
+    synthesis:
+      fact:
+        anchor: orders
+        partner: products
+        time_bucket: month
+  order_payments:
+    role: fact
+    attributes:
+      order_id:
+        kind: id
+      payment_sequential:
+        kind: integer
+      payment_type:
+        kind: categorical
+      payment_installments:
+        kind: integer
+      payment_value:
+        kind: float
+    synthesis:
+      fact:
+        anchor: orders
+  orders:
+    attributes:
+      order_id:
+        kind: id
+      customer_id:
+        kind: id
+      order_status:
+        kind: categorical
+      order_purchase_timestamp:
+        kind: datetime
+      order_approved_at:
+        kind: datetime
+      order_delivered_carrier_date:
+        kind: datetime
+      order_delivered_customer_date:
+        kind: datetime
+      order_estimated_delivery_date:
+        kind: date
+    keys:
+    - attributes:
+      - order_id
+      primary: true
+  products:
+    attributes:
+      product_id:
+        kind: id
+      product_category_name:
+        kind: categorical
+      product_name_lenght:
+        kind: integer
+      product_description_lenght:
+        kind: integer
+      product_photos_qty:
+        kind: integer
+      product_weight_g:
+        kind: integer
+      product_length_cm:
+        kind: integer
+      product_height_cm:
+        kind: integer
+      product_width_cm:
+        kind: integer
+    keys:
+    - attributes:
+      - product_id
+      primary: true
+relationships:
+- name: order_items.order_id->orders
+  from:
+    entity: order_items
+    attributes:
+    - order_id
+  to:
+    entity: orders
+    attributes:
+    - order_id
+- name: order_items.product_id->products
+  from:
+    entity: order_items
+    attributes:
+    - product_id
+  to:
+    entity: products
+    attributes:
+    - product_id
+- name: order_payments.order_id->orders
+  from:
+    entity: order_payments
+    attributes:
+    - order_id
+  to:
+    entity: orders
+    attributes:
+    - order_id
+- name: orders.customer_id->customers
+  from:
+    entity: orders
+    attributes:
+    - customer_id
+  to:
+    entity: customers
+    attributes:
+    - customer_id
+rules:
+- entity: order_items
+  type: check
+  expr: days(order_id.order_purchase_timestamp) < days(shipping_limit_date)
+- entity: order_items
+  type: check
+  expr: days(order_id.order_approved_at) < days(shipping_limit_date)
+- entity: orders
+  type: check
+  expr: days(order_purchase_timestamp) <= days(order_approved_at)
+- entity: orders
+  type: check
+  expr: days(order_purchase_timestamp) < days(order_delivered_customer_date)
+- entity: orders
+  type: check
+  expr: days(order_purchase_timestamp) < days(order_estimated_delivery_date)
+- entity: orders
+  type: check
+  expr: days(order_approved_at) < days(order_delivered_customer_date)
+- entity: orders
+  type: check
+  expr: days(order_delivered_carrier_date) < days(order_delivered_customer_date)
+synthesis:
+  seed: 7
+  scale:
+    default: 1.0
+review:
+- 'customers: primary key customer_id inferred (best of 2 unique columns (score 0.68, next 0.51))'
+- 'orders: primary key order_id inferred (best of 2 unique columns (score 0.68, next 0.18))'
+- 'products: primary key product_id inferred (only unique non-null key-like column (score 0.68))'
+- 'order_items.order_id -> orders: foreign key inferred (100% of values in the parent, coverage 99%, randomness
+  1.00, name 1.00; name names the parent, and the values spread over its key (R >= 0.50))'
+- 'order_items.product_id -> products: foreign key inferred (100% of values in the parent, coverage 100%, randomness
+  1.00, name 1.00; name names the parent, and the values spread over its key (R >= 0.50))'
+- 'order_payments.order_id -> orders: foreign key inferred (100% of values in the parent, coverage 100%, randomness
+  1.00, name 1.00; name names the parent, and the values spread over its key (R >= 0.50))'
+- 'orders.customer_id -> customers: foreign key inferred (100% of values in the parent, coverage 100%, randomness
+  1.00, name 1.00; name names the parent, and the values spread over its key (R >= 0.50))'
+- 'customers.customer_unique_id: pii (near-unique strings: treated as an identifier)'
+- 'customers.customer_zip_code_prefix: pii (name matches pattern)'
+- 'customers.customer_city: text (long-tail labels (47% of rows hold values seen fewer than 5 times, mean 1.8 words):
+  generated as short text; declare pii if they name people)'
+- 'order_items: check days(order_id.order_purchase_timestamp) < days(shipping_limit_date) (holds on 100.0% of 1,135
+  sampled rows with both dates, 51.3% by chance)'
+- 'order_items: check days(order_id.order_approved_at) < days(shipping_limit_date) (holds on 99.9% of 1,135 sampled
+  rows with both dates, 51.0% by chance)'
+- 'orders: check days(order_purchase_timestamp) <= days(order_approved_at) (holds on 100.0% of 997 sampled rows,
+  50.9% by chance)'
+- 'orders: check days(order_purchase_timestamp) < days(order_delivered_customer_date) (holds on 100.0% of 977 sampled
+  rows, 52.3% by chance)'
+- 'orders: check days(order_purchase_timestamp) < days(order_estimated_delivery_date) (holds on 100.0% of 1,000
+  sampled rows, 54.2% by chance)'
+- 'orders: check days(order_approved_at) < days(order_delivered_customer_date) (holds on 100.0% of 977 sampled rows,
+  52.3% by chance)'
+- 'orders: check days(order_delivered_carrier_date) < days(order_delivered_customer_date) (holds on 100.0% of 977
+  sampled rows, 51.4% by chance)'
+- 'order_items: role fact (anchor orders, partner products, time column shipping_limit_date); check the anchor is
+  the ''one'' side whose row counts should be preserved'
+- 'order_payments: role fact (anchor orders); check the anchor is the ''one'' side whose row counts should be preserved'

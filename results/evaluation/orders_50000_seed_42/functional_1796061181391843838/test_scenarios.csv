@@ -1,0 +1,96 @@
+method,scenario_id,description,unit,scenario_type,count,denominator,rate,present,reference_count,reference_denominator,reference_rate,reference_present,absolute_rate_difference
+reference,TC01,Exactly one item,unique_order,ordinary,44713,50000,0.89426,True,44713,50000,0.89426,True,0.0
+reference,TC02,Multiple items,unique_order,ordinary,4870,50000,0.0974,True,4870,50000,0.0974,True,0.0
+reference,TC03,No items,unique_order,exception,417,50000,0.00834,True,417,50000,0.00834,True,0.0
+reference,TC04,Multiple payment rows,unique_order,ordinary,1528,50000,0.03056,True,1528,50000,0.03056,True,0.0
+reference,TC05,Multiple payment types,unique_order,ordinary,1172,50000,0.02344,True,1172,50000,0.02344,True,0.0
+reference,TC06,Repeated product within order,unique_order,ordinary,3456,50000,0.06912,True,3456,50000,0.06912,True,0.0
+reference,TC07,No payments,unique_order,exception,1,50000,2e-05,True,1,50000,2e-05,True,0.0
+reference,TC08,Cancelled order,order,exception,327,50000,0.00654,True,327,50000,0.00654,True,0.0
+reference,TC09,Unavailable order,order,exception,326,50000,0.00652,True,326,50000,0.00652,True,0.0
+reference,TC10,Delivered later than estimated timestamp,order,exception,3904,50000,0.07808,True,3904,50000,0.07808,True,0.0
+reference,TC11,Product with missing nonkey attributes,product,boundary,373,21428,0.01740713085682285,True,373,21428,0.01740713085682285,True,0.0
+reference,TC12,Order with missing timestamp,order,boundary,1514,50000,0.03028,True,1514,50000,0.03028,True,0.0
+reference,TC13,Zero freight,item,boundary,198,56431,0.003508709751732204,True,198,56431,0.003508709751732204,True,0.0
+reference,TC14,Order cost >= reference 95th percentile (445.74 BRL; orders with both child totals),order_with_both_totals,boundary,2480,49582,0.05001815174861845,True,2480,49582,0.05001815174861845,True,0.0
+reference,TC15,Payment with multiple installments,payment,ordinary,25829,52343,0.49345662266205603,True,25829,52343,0.49345662266205603,True,0.0
+reference,TC16,Logical customer with multiple distinct orders,logical_customer_with_order,ordinary,800,49139,0.01628034758542095,True,800,49139,0.01628034758542095,True,0.0
+reference,TC17,Order cost/payment difference > 0.01 BRL,order_with_both_totals,exception,155,49582,0.003126134484288653,True,155,49582,0.003126134484288653,True,0.0
+reference,TC18a,Row participating in duplicate composite PK,order_items,negative_integrity,0,56431,0.0,False,0,56431,0.0,False,0.0
+reference,TC18b,Row participating in duplicate composite PK,order_payments,negative_integrity,0,52343,0.0,False,0,52343,0.0,False,0.0
+masked,TC01,Exactly one item,unique_order,ordinary,44713,50000,0.89426,True,44713,50000,0.89426,True,0.0
+masked,TC02,Multiple items,unique_order,ordinary,4870,50000,0.0974,True,4870,50000,0.0974,True,0.0
+masked,TC03,No items,unique_order,exception,417,50000,0.00834,True,417,50000,0.00834,True,0.0
+masked,TC04,Multiple payment rows,unique_order,ordinary,1528,50000,0.03056,True,1528,50000,0.03056,True,0.0
+masked,TC05,Multiple payment types,unique_order,ordinary,1172,50000,0.02344,True,1172,50000,0.02344,True,0.0
+masked,TC06,Repeated product within order,unique_order,ordinary,3456,50000,0.06912,True,3456,50000,0.06912,True,0.0
+masked,TC07,No payments,unique_order,exception,1,50000,2e-05,True,1,50000,2e-05,True,0.0
+masked,TC08,Cancelled order,order,exception,327,50000,0.00654,True,327,50000,0.00654,True,0.0
+masked,TC09,Unavailable order,order,exception,326,50000,0.00652,True,326,50000,0.00652,True,0.0
+masked,TC10,Delivered later than estimated timestamp,order,exception,3904,50000,0.07808,True,3904,50000,0.07808,True,0.0
+masked,TC11,Product with missing nonkey attributes,product,boundary,373,21428,0.01740713085682285,True,373,21428,0.01740713085682285,True,0.0
+masked,TC12,Order with missing timestamp,order,boundary,1514,50000,0.03028,True,1514,50000,0.03028,True,0.0
+masked,TC13,Zero freight,item,boundary,198,56431,0.003508709751732204,True,198,56431,0.003508709751732204,True,0.0
+masked,TC14,Order cost >= reference 95th percentile (445.74 BRL; orders with both child totals),order_with_both_totals,boundary,2480,49582,0.05001815174861845,True,2480,49582,0.05001815174861845,True,0.0
+masked,TC15,Payment with multiple installments,payment,ordinary,25829,52343,0.49345662266205603,True,25829,52343,0.49345662266205603,True,0.0
+masked,TC16,Logical customer with multiple distinct orders,logical_customer_with_order,ordinary,800,49139,0.01628034758542095,True,800,49139,0.01628034758542095,True,0.0
+masked,TC17,Order cost/payment difference > 0.01 BRL,order_with_both_totals,exception,155,49582,0.003126134484288653,True,155,49582,0.003126134484288653,True,0.0
+masked,TC18a,Row participating in duplicate composite PK,order_items,negative_integrity,0,56431,0.0,False,0,56431,0.0,False,0.0
+masked,TC18b,Row participating in duplicate composite PK,order_payments,negative_integrity,0,52343,0.0,False,0,52343,0.0,False,0.0
+relsynth,TC01,Exactly one item,unique_order,ordinary,43573,50000,0.87146,True,44713,50000,0.89426,True,0.022800000000000042
+relsynth,TC02,Multiple items,unique_order,ordinary,5971,50000,0.11942,True,4870,50000,0.0974,True,0.022019999999999998
+relsynth,TC03,No items,unique_order,exception,456,50000,0.00912,True,417,50000,0.00834,True,0.0007799999999999994
+relsynth,TC04,Multiple payment rows,unique_order,ordinary,2305,50000,0.0461,True,1528,50000,0.03056,True,0.015540000000000002
+relsynth,TC05,Multiple payment types,unique_order,ordinary,2139,50000,0.04278,True,1172,50000,0.02344,True,0.01934
+relsynth,TC06,Repeated product within order,unique_order,ordinary,4533,50000,0.09066,True,3456,50000,0.06912,True,0.021540000000000004
+relsynth,TC07,No payments,unique_order,exception,49,50000,0.00098,True,1,50000,2e-05,True,0.0009599999999999999
+relsynth,TC08,Cancelled order,order,exception,303,50000,0.00606,True,327,50000,0.00654,True,0.0004799999999999995
+relsynth,TC09,Unavailable order,order,exception,338,50000,0.00676,True,326,50000,0.00652,True,0.00024000000000000063
+relsynth,TC10,Delivered later than estimated timestamp,order,exception,6908,50000,0.13816,True,3904,50000,0.07808,True,0.06008000000000001
+relsynth,TC11,Product with missing nonkey attributes,product,boundary,467,21428,0.021793914504386783,True,373,21428,0.01740713085682285,True,0.004386783647563935
+relsynth,TC12,Order with missing timestamp,order,boundary,1559,50000,0.03118,True,1514,50000,0.03028,True,0.000899999999999998
+relsynth,TC13,Zero freight,item,boundary,155,56102,0.0027628248547288867,True,198,56431,0.003508709751732204,True,0.0007458848970033172
+relsynth,TC14,Order cost >= reference 95th percentile (445.74 BRL; orders with both child totals),order_with_both_totals,boundary,2412,49496,0.048731210602877,True,2480,49582,0.05001815174861845,True,0.0012869411457414465
+relsynth,TC15,Payment with multiple installments,payment,ordinary,25725,52306,0.4918173823270753,True,25829,52343,0.49345662266205603,True,0.0016392403349807516
+relsynth,TC16,Logical customer with multiple distinct orders,logical_customer_with_order,ordinary,12432,24805,0.5011892763555734,True,800,49139,0.01628034758542095,True,0.48490892877015246
+relsynth,TC17,Order cost/payment difference > 0.01 BRL,order_with_both_totals,exception,49490,49496,0.9998787780830775,True,155,49582,0.003126134484288653,True,0.9967526435987888
+relsynth,TC18a,Row participating in duplicate composite PK,order_items,negative_integrity,0,56102,0.0,False,0,56431,0.0,False,0.0
+relsynth,TC18b,Row participating in duplicate composite PK,order_payments,negative_integrity,0,52306,0.0,False,0,52343,0.0,False,0.0
+argn,TC01,Exactly one item,unique_order,ordinary,44450,50000,0.889,True,44713,50000,0.89426,True,0.005260000000000042
+argn,TC02,Multiple items,unique_order,ordinary,5178,50000,0.10356,True,4870,50000,0.0974,True,0.006159999999999999
+argn,TC03,No items,unique_order,exception,372,50000,0.00744,True,417,50000,0.00834,True,0.0008999999999999998
+argn,TC04,Multiple payment rows,unique_order,ordinary,1714,50000,0.03428,True,1528,50000,0.03056,True,0.0037199999999999976
+argn,TC05,Multiple payment types,unique_order,ordinary,1363,50000,0.02726,True,1172,50000,0.02344,True,0.0038200000000000005
+argn,TC06,Repeated product within order,unique_order,ordinary,34,50000,0.00068,True,3456,50000,0.06912,True,0.06844
+argn,TC07,No payments,unique_order,exception,0,50000,0.0,False,1,50000,2e-05,True,2e-05
+argn,TC08,Cancelled order,order,exception,301,50000,0.00602,True,327,50000,0.00654,True,0.0005199999999999996
+argn,TC09,Unavailable order,order,exception,294,50000,0.00588,True,326,50000,0.00652,True,0.0006399999999999999
+argn,TC10,Delivered later than estimated timestamp,order,exception,4941,50000,0.09882,True,3904,50000,0.07808,True,0.02074000000000001
+argn,TC11,Product with missing nonkey attributes,product,boundary,360,21428,0.016800448011946984,True,373,21428,0.01740713085682285,True,0.0006066828448758645
+argn,TC12,Order with missing timestamp,order,boundary,1448,50000,0.02896,True,1514,50000,0.03028,True,0.0013200000000000017
+argn,TC13,Zero freight,item,boundary,180,57038,0.0031557908762579333,True,198,56431,0.003508709751732204,True,0.0003529188754742706
+argn,TC14,Order cost >= reference 95th percentile (445.74 BRL; orders with both child totals),order_with_both_totals,boundary,2920,49628,0.058837752881437895,True,2480,49582,0.05001815174861845,True,0.008819601132819446
+argn,TC15,Payment with multiple installments,payment,ordinary,26886,52351,0.5135718515405627,True,25829,52343,0.49345662266205603,True,0.020115228878506697
+argn,TC16,Logical customer with multiple distinct orders,logical_customer_with_order,ordinary,13652,29673,0.4600815556229569,True,800,49139,0.01628034758542095,True,0.4438012080375359
+argn,TC17,Order cost/payment difference > 0.01 BRL,order_with_both_totals,exception,49513,49628,0.9976827597324092,True,155,49582,0.003126134484288653,True,0.9945566252481205
+argn,TC18a,Row participating in duplicate composite PK,order_items,negative_integrity,92,57038,0.0016129597811984993,True,0,56431,0.0,False,0.0016129597811984993
+argn,TC18b,Row participating in duplicate composite PK,order_payments,negative_integrity,36,52351,0.000687665947164333,True,0,52343,0.0,False,0.000687665947164333
+grdm,TC01,Exactly one item,unique_order,ordinary,44025,50000,0.8805,True,44713,50000,0.89426,True,0.013760000000000105
+grdm,TC02,Multiple items,unique_order,ordinary,4798,50000,0.09596,True,4870,50000,0.0974,True,0.0014399999999999968
+grdm,TC03,No items,unique_order,exception,1177,50000,0.02354,True,417,50000,0.00834,True,0.015199999999999998
+grdm,TC04,Multiple payment rows,unique_order,ordinary,1504,50000,0.03008,True,1528,50000,0.03056,True,0.00048000000000000126
+grdm,TC05,Multiple payment types,unique_order,ordinary,735,50000,0.0147,True,1172,50000,0.02344,True,0.00874
+grdm,TC06,Repeated product within order,unique_order,ordinary,0,50000,0.0,False,3456,50000,0.06912,True,0.06912
+grdm,TC07,No payments,unique_order,exception,0,50000,0.0,False,1,50000,2e-05,True,2e-05
+grdm,TC08,Cancelled order,order,exception,26,50000,0.00052,True,327,50000,0.00654,True,0.00602
+grdm,TC09,Unavailable order,order,exception,697,50000,0.01394,True,326,50000,0.00652,True,0.0074199999999999995
+grdm,TC10,Delivered later than estimated timestamp,order,exception,7642,50000,0.15284,True,3904,50000,0.07808,True,0.07476000000000001
+grdm,TC11,Product with missing nonkey attributes,product,boundary,497,21428,0.0231939518387157,True,373,21428,0.01740713085682285,True,0.00578682098189285
+grdm,TC12,Order with missing timestamp,order,boundary,1163,50000,0.02326,True,1514,50000,0.03028,True,0.007020000000000002
+grdm,TC13,Zero freight,item,boundary,711,55549,0.012799510342220382,True,198,56431,0.003508709751732204,True,0.009290800590488178
+grdm,TC14,Order cost >= reference 95th percentile (445.74 BRL; orders with both child totals),order_with_both_totals,boundary,4413,48823,0.09038772709583598,True,2480,49582,0.05001815174861845,True,0.04036957534721753
+grdm,TC15,Payment with multiple installments,payment,ordinary,25115,52305,0.4801644202275117,True,25829,52343,0.49345662266205603,True,0.01329220243454432
+grdm,TC16,Logical customer with multiple distinct orders,logical_customer_with_order,ordinary,13204,31434,0.4200547178214672,True,800,49139,0.01628034758542095,True,0.40377437023604623
+grdm,TC17,Order cost/payment difference > 0.01 BRL,order_with_both_totals,exception,48820,48823,0.9999385535505807,True,155,49582,0.003126134484288653,True,0.996812419066292
+grdm,TC18a,Row participating in duplicate composite PK,order_items,negative_integrity,9643,55549,0.1735944841491296,True,0,56431,0.0,False,0.1735944841491296
+grdm,TC18b,Row participating in duplicate composite PK,order_payments,negative_integrity,3586,52305,0.06855941114616193,True,0,52343,0.0,False,0.06855941114616193

@@ -1,0 +1,38 @@
+{
+  "reference_seed": 42,
+  "generation_seed": 42,
+  "experiments": {
+    "1000": {
+      "reference": "data/prepared_int/orders_1000_seed_42",
+      "masked": "results/masked_int/orders_1000_seed_42/mask_seed_42_1795721300637236316/restored",
+      "hma": "results/hma_int/orders_1000_seed_42/categorical_1795889125679671200/restored",
+      "relsynth": "results/relsynth_int/orders_1000_seed_42/combined_1795966876910874400/raw",
+      "argn": "results/argn_int/orders_1000_seed_42/temp_1.00_1796004524248557695/restored",
+      "grdm": "results/grdm_int/orders_1000_seed_42/pilot_1000_linear_5000_seed_42/restored"
+    },
+    "10000": {
+      "reference": "data/prepared_int/orders_10000_seed_42",
+      "masked": "results/masked_int/orders_10000_seed_42/mask_seed_42_1796009410066659466/restored",
+      "hma": "results/hma_int/orders_10000_seed_42/categorical_1795899030291980100/restored",
+      "relsynth": "results/relsynth_int/orders_10000_seed_42/combined_dynamic_1795970031770779800/raw",
+      "argn": "results/argn_int/orders_10000_seed_42/1796008894336335405/restored",
+      "grdm": "results/grdm_int/orders_10000_seed_42/pilot_10000_linear_5000_seed_42/restored"
+    },
+    "50000": {
+      "reference": "data/prepared_int/orders_50000_seed_42",
+      "masked": "results/masked_int/orders_50000_seed_42/mask_seed_42_1796009416618479204/restored",
+      "hma": null,
+      "relsynth": "results/relsynth_int/orders_50000_seed_42/combined_dynamic_1796014239263531900/raw",
+      "argn": "results/argn_int/orders_50000_seed_42/1796013162138752579/restored",
+      "grdm": "results/grdm_int/orders_50000_seed_42/pilot_50000_linear_5000_seed_42/restored"
+    },
+    "99441": {
+      "reference": "data/prepared_int/orders_99441_seed_42",
+      "masked": "results/masked_int/orders_99441_seed_42/mask_seed_42_1796009427224589189/restored",
+      "hma": null,
+      "relsynth": "results/relsynth_int/orders_99441_seed_42/combined_dynamic_1796014501392039900/raw",
+      "argn": "results/argn_int/orders_99441_seed_42/1796015637522893586/restored",
+      "grdm": "results/grdm_int/orders_99441_seed_42/pilot_99441_linear_5000_seed_42/restored"
+    }
+  }
+}

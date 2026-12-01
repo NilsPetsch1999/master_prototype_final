@@ -1,0 +1,114 @@
+cat > .gitignore <<'EOF'
+# ==========================================
+# Environment variables and secrets
+# ==========================================
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# ==========================================
+# Python virtual environments
+# ==========================================
+.venv*/
+venv/
+venv*/
+env/
+
+# ==========================================
+# Python cache and build artifacts
+# ==========================================
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+build/
+dist/
+
+# ==========================================
+# Original and generated datasets
+# ==========================================
+/data/
+*.parquet
+*.pkl
+*.pickle
+
+# ==========================================
+# Trained models and checkpoints
+# ==========================================
+/models/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+
+# ==========================================
+# External repositories
+# ==========================================
+/external/
+
+# ==========================================
+# Logs and temporary files
+# ==========================================
+/logs/
+*.log
+*.tmp
+*.temp
+
+# ==========================================
+# Database files
+# ==========================================
+*.db
+*.sqlite
+*.sqlite3
+
+# ==========================================
+# IDE and operating system files
+# ==========================================
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+.ipynb_checkpoints/
+
+# ==========================================
+# Archives
+# ==========================================
+*.zip
+*.tar
+*.tar.gz
+*.7z
+
+# ==========================================
+# Research results and plots
+# ==========================================
+# results/ and plots/ are intentionally included
+# to support scientific transparency,
+# reproducibility and verification.
+EOF
+# GRDM training and generated datasets
+**/training_data/
+/results/grdm_int/**/raw/
+/results/grdm_int/**/structure_test/
+/results/grdm_int/intermediate_investigation/
+
+# Record-level mappings and repair details
+identifier_translation.json
+repair_changes.json
+
+# Backup files
+*.bak
+*.backup
+
+# Additional sensitive files
+*.pem
+*.key
+credentials.json
+secrets.json
+
+# Internal diagnostics
+/results/**/diagnostics

@@ -1,0 +1,43 @@
+method,rule_id,description,unit,total,eligible,passed,violations,not_evaluable,violation_rate,reference_violations,reference_eligible,reference_violation_rate
+reference,BR01,order_approved_at >= order_purchase_timestamp,order,1000,997,997,0,3,0.0,0,997,0.0
+reference,BR02,order_delivered_carrier_date >= order_purchase_timestamp,order,1000,985,981,4,15,0.0040609137055837565,4,985,0.0040609137055837565
+reference,BR03,order_delivered_customer_date >= order_delivered_carrier_date,order,1000,977,977,0,23,0.0,0,977,0.0
+reference,BR04,order_estimated_delivery_date >= order_purchase_timestamp,order,1000,1000,1000,0,0,0.0,0,1000,0.0
+reference,BR05,price >= 0,item,1135,1135,1135,0,0,0.0,0,1135,0.0
+reference,BR06,freight_value >= 0,item,1135,1135,1135,0,0,0.0,0,1135,0.0
+reference,BR07,payment_value >= 0,payment,1053,1053,1053,0,0,0.0,0,1053,0.0
+reference,BR08,All three product dimensions > 0,product,935,935,935,0,0,0.0,0,935,0.0
+reference,BR09,Installments are nonnegative integers,payment,1053,1053,1053,0,0,0.0,0,1053,0.0
+reference,BR10,Sequence is exactly 1..n within observed child group,order_with_child_group,994,994,994,0,0,0.0,0,994,0.0
+reference,BR11,Sequence is exactly 1..n within observed child group,order_with_child_group,1000,1000,998,2,0,0.002,2,1000,0.002
+reference,BR12,Absolute order cost/payment difference <= 0.01 BRL,order,1000,994,993,1,6,0.001006036217303823,1,994,0.001006036217303823
+reference,BR13,Delivered order has parseable delivery timestamp,delivered_order,977,977,977,0,0,0.0,0,977,0.0
+reference,BR14,"Complete location tuple observed in reference subset (novelty, not geographic validity)",customer,1000,1000,1000,0,0,0.0,0,1000,0.0
+argn_baseline,BR01,order_approved_at >= order_purchase_timestamp,order,1000,1000,465,535,0,0.535,0,997,0.0
+argn_baseline,BR02,order_delivered_carrier_date >= order_purchase_timestamp,order,1000,992,517,475,8,0.4788306451612903,4,985,0.0040609137055837565
+argn_baseline,BR03,order_delivered_customer_date >= order_delivered_carrier_date,order,1000,991,578,413,9,0.4167507568113017,0,977,0.0
+argn_baseline,BR04,order_estimated_delivery_date >= order_purchase_timestamp,order,1000,1000,659,341,0,0.341,0,1000,0.0
+argn_baseline,BR05,price >= 0,item,1089,1089,1089,0,0,0.0,0,1135,0.0
+argn_baseline,BR06,freight_value >= 0,item,1089,1089,1089,0,0,0.0,0,1135,0.0
+argn_baseline,BR07,payment_value >= 0,payment,1058,1058,1058,0,0,0.0,0,1053,0.0
+argn_baseline,BR08,All three product dimensions > 0,product,935,935,935,0,0,0.0,0,935,0.0
+argn_baseline,BR09,Installments are nonnegative integers,payment,1058,1058,1058,0,0,0.0,0,1053,0.0
+argn_baseline,BR10,Sequence is exactly 1..n within observed child group,order_with_child_group,996,996,986,10,0,0.010040160642570281,0,994,0.0
+argn_baseline,BR11,Sequence is exactly 1..n within observed child group,order_with_child_group,1000,1000,988,12,0,0.012,2,1000,0.002
+argn_baseline,BR12,Absolute order cost/payment difference <= 0.01 BRL,order,1000,996,0,996,4,1.0,1,994,0.001006036217303823
+argn_baseline,BR13,Delivered order has parseable delivery timestamp,delivered_order,978,978,976,2,0,0.002044989775051125,0,977,0.0
+argn_baseline,BR14,"Complete location tuple observed in reference subset (novelty, not geographic validity)",customer,1000,1000,14,986,0,0.986,0,1000,0.0
+argn_discrete,BR01,order_approved_at >= order_purchase_timestamp,order,1000,1000,465,535,0,0.535,0,997,0.0
+argn_discrete,BR02,order_delivered_carrier_date >= order_purchase_timestamp,order,1000,992,517,475,8,0.4788306451612903,4,985,0.0040609137055837565
+argn_discrete,BR03,order_delivered_customer_date >= order_delivered_carrier_date,order,1000,991,578,413,9,0.4167507568113017,0,977,0.0
+argn_discrete,BR04,order_estimated_delivery_date >= order_purchase_timestamp,order,1000,1000,659,341,0,0.341,0,1000,0.0
+argn_discrete,BR05,price >= 0,item,1089,1089,1089,0,0,0.0,0,1135,0.0
+argn_discrete,BR06,freight_value >= 0,item,1089,1089,1089,0,0,0.0,0,1135,0.0
+argn_discrete,BR07,payment_value >= 0,payment,1058,1058,1058,0,0,0.0,0,1053,0.0
+argn_discrete,BR08,All three product dimensions > 0,product,935,935,935,0,0,0.0,0,935,0.0
+argn_discrete,BR09,Installments are nonnegative integers,payment,1058,1058,1058,0,0,0.0,0,1053,0.0
+argn_discrete,BR10,Sequence is exactly 1..n within observed child group,order_with_child_group,996,996,986,10,0,0.010040160642570281,0,994,0.0
+argn_discrete,BR11,Sequence is exactly 1..n within observed child group,order_with_child_group,1000,1000,988,12,0,0.012,2,1000,0.002
+argn_discrete,BR12,Absolute order cost/payment difference <= 0.01 BRL,order,1000,996,0,996,4,1.0,1,994,0.001006036217303823
+argn_discrete,BR13,Delivered order has parseable delivery timestamp,delivered_order,978,978,976,2,0,0.002044989775051125,0,977,0.0
+argn_discrete,BR14,"Complete location tuple observed in reference subset (novelty, not geographic validity)",customer,1000,1000,14,986,0,0.986,0,1000,0.0

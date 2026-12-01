@@ -1,0 +1,48 @@
+{
+  "name": "olist_argn_int_99441_1796015637522893586",
+  "random_state": 42,
+  "tables": [
+    {
+      "name": "customers",
+      "configuration": {
+        "sampling_temperature": 1.0,
+        "sampling_top_p": 1.0,
+        "enable_data_report": true,
+        "sample_size": 99441
+      }
+    },
+    {
+      "name": "orders",
+      "configuration": {
+        "sampling_temperature": 1.0,
+        "sampling_top_p": 1.0,
+        "enable_data_report": true
+      }
+    },
+    {
+      "name": "products",
+      "configuration": {
+        "sampling_temperature": 1.0,
+        "sampling_top_p": 1.0,
+        "enable_data_report": true,
+        "sample_size": 32951
+      }
+    },
+    {
+      "name": "order_items",
+      "configuration": {
+        "sampling_temperature": 1.0,
+        "sampling_top_p": 1.0,
+        "enable_data_report": true
+      }
+    },
+    {
+      "name": "order_payments",
+      "configuration": {
+        "sampling_temperature": 1.0,
+        "sampling_top_p": 1.0,
+        "enable_data_report": true
+      }
+    }
+  ]
+}

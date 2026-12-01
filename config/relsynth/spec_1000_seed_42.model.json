@@ -1,0 +1,221 @@
+{
+ "tables": {
+  "customers": {
+   "role": "entity",
+   "mode": "synthesize",
+   "rows": null,
+   "columns": 5
+  },
+  "order_items": {
+   "role": "fact",
+   "mode": "synthesize",
+   "rows": null,
+   "columns": 7
+  },
+  "order_payments": {
+   "role": "fact",
+   "mode": "synthesize",
+   "rows": null,
+   "columns": 5
+  },
+  "orders": {
+   "role": "entity",
+   "mode": "synthesize",
+   "rows": null,
+   "columns": 8
+  },
+  "products": {
+   "role": "entity",
+   "mode": "synthesize",
+   "rows": null,
+   "columns": 9
+  }
+ },
+ "facts": {
+  "order_items": {
+   "kind": "transaction",
+   "grain": [],
+   "anchor": "orders",
+   "partner": "products",
+   "dimensions": [
+    "orders",
+    "products"
+   ],
+   "shape": "snowflake",
+   "snowflaked_through": [
+    "orders"
+   ],
+   "measures": [
+    "order_item_id",
+    "price",
+    "freight_value"
+   ],
+   "dates": [
+    "shipping_limit_date"
+   ],
+   "degenerate_dimensions": [],
+   "role_playing": {},
+   "rows": null,
+   "audit_columns": []
+  },
+  "order_payments": {
+   "kind": "transaction",
+   "grain": [],
+   "anchor": "orders",
+   "partner": null,
+   "dimensions": [
+    "orders"
+   ],
+   "shape": "snowflake",
+   "snowflaked_through": [
+    "orders"
+   ],
+   "measures": [
+    "payment_sequential",
+    "payment_installments",
+    "payment_value"
+   ],
+   "dates": [],
+   "degenerate_dimensions": [],
+   "role_playing": {},
+   "rows": null,
+   "audit_columns": []
+  }
+ },
+ "dimensions": {
+  "customers": {
+   "kinds": [
+    "outrigger / snowflake level"
+   ],
+   "primary_key": "customer_id",
+   "rows": null,
+   "referenced_by": {
+    "orders": [
+     "customer_id"
+    ]
+   },
+   "parents": [],
+   "scd": null,
+   "unknown_members": null,
+   "implied_levels": [],
+   "audit_columns": []
+  },
+  "orders": {
+   "kinds": [
+    "conformed"
+   ],
+   "primary_key": "order_id",
+   "rows": null,
+   "referenced_by": {
+    "order_items": [
+     "order_id"
+    ],
+    "order_payments": [
+     "order_id"
+    ]
+   },
+   "parents": [
+    "customers"
+   ],
+   "scd": null,
+   "unknown_members": null,
+   "implied_levels": [],
+   "audit_columns": [
+    "order_purchase_timestamp"
+   ]
+  },
+  "products": {
+   "kinds": [
+    "dimension"
+   ],
+   "primary_key": "product_id",
+   "rows": null,
+   "referenced_by": {
+    "order_items": [
+     "product_id"
+    ]
+   },
+   "parents": [],
+   "scd": null,
+   "unknown_members": null,
+   "implied_levels": [],
+   "audit_columns": []
+  }
+ },
+ "relationships": [
+  {
+   "child": "order_items",
+   "key": "order_id",
+   "parent": "orders",
+   "kind": "many_to_one"
+  },
+  {
+   "child": "order_items",
+   "key": "product_id",
+   "parent": "products",
+   "kind": "many_to_one"
+  },
+  {
+   "child": "order_payments",
+   "key": "order_id",
+   "parent": "orders",
+   "kind": "many_to_one"
+  },
+  {
+   "child": "orders",
+   "key": "customer_id",
+   "parent": "customers",
+   "kind": "many_to_one"
+  }
+ ],
+ "hierarchies": [
+  {
+   "kind": "snowflake chain",
+   "levels": [
+    "orders",
+    "customers"
+   ]
+  }
+ ],
+ "rules": [
+  {
+   "table": "order_items",
+   "type": "check",
+   "expr": "days(order_id.order_purchase_timestamp) < days(shipping_limit_date)"
+  },
+  {
+   "table": "order_items",
+   "type": "check",
+   "expr": "days(order_id.order_approved_at) < days(shipping_limit_date)"
+  },
+  {
+   "table": "orders",
+   "type": "check",
+   "expr": "days(order_purchase_timestamp) <= days(order_approved_at)"
+  },
+  {
+   "table": "orders",
+   "type": "check",
+   "expr": "days(order_purchase_timestamp) < days(order_delivered_customer_date)"
+  },
+  {
+   "table": "orders",
+   "type": "check",
+   "expr": "days(order_purchase_timestamp) < days(order_estimated_delivery_date)"
+  },
+  {
+   "table": "orders",
+   "type": "check",
+   "expr": "days(order_approved_at) < days(order_delivered_customer_date)"
+  },
+  {
+   "table": "orders",
+   "type": "check",
+   "expr": "days(order_delivered_carrier_date) < days(order_delivered_customer_date)"
+  }
+ ],
+ "computed": [],
+ "effects": [],
+ "questions": [],
+ "views": {}
+}

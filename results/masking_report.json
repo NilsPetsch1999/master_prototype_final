@@ -1,0 +1,47 @@
+{
+  "method": "rule_based_masking",
+  "seed": 42,
+  "timing_seconds": {
+    "load": 9.613772100012284,
+    "masking": 2.0810262000304647,
+    "validation": 0.36076949996640906,
+    "database_write": 75.98912089999067,
+    "total": 88.04469249997055
+  },
+  "validation": {
+    "customers": {
+      "rows": 99441,
+      "expected_rows": 99441,
+      "duplicate_keys": 0,
+      "null_keys": 0
+    },
+    "orders": {
+      "rows": 99441,
+      "expected_rows": 99441,
+      "duplicate_keys": 0,
+      "null_keys": 0,
+      "invalid_customer_id": 0
+    },
+    "products": {
+      "rows": 32951,
+      "expected_rows": 32951,
+      "duplicate_keys": 0,
+      "null_keys": 0
+    },
+    "order_items": {
+      "rows": 112650,
+      "expected_rows": 112650,
+      "duplicate_keys": 0,
+      "null_keys": 0,
+      "invalid_order_id": 0,
+      "invalid_product_id": 0
+    },
+    "order_payments": {
+      "rows": 103886,
+      "expected_rows": 103886,
+      "duplicate_keys": 0,
+      "null_keys": 0,
+      "invalid_order_id": 0
+    }
+  }
+}

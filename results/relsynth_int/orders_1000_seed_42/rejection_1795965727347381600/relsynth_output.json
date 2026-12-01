@@ -1,0 +1,73 @@
+{
+ "command": "run",
+ "version": "2.2.0",
+ "bundle": "C:\\Master-Thesis-Prototype\\master_prototype\\results\\relsynth_int\\orders_1000_seed_42\\rejection_1795965727347381600\\diagnostics",
+ "seconds": 31.1,
+ "rows": {
+  "customers": 1000,
+  "order_items": 1150,
+  "order_payments": 1076,
+  "orders": 1000,
+  "products": 935
+ },
+ "pushdown": {
+  "mode": "auto",
+  "sample_rows": 500000,
+  "pushed": {},
+  "loaded": [
+   "customers",
+   "order_items",
+   "order_payments",
+   "orders",
+   "products"
+  ],
+  "reasons": {}
+ },
+ "errors": [],
+ "written": [
+  {
+   "kind": "parquet",
+   "path": "C:/Master-Thesis-Prototype/master_prototype/results/relsynth_int/orders_1000_seed_42/rejection_1795965727347381600/raw"
+  }
+ ],
+ "scorecard": {
+  "passed": 112,
+  "total": 116,
+  "score": 0.965517,
+  "failed": [
+   {
+    "area": "customers",
+    "metric": "association_max_diff",
+    "value": 0.7746,
+    "limit": 0.2119,
+    "pass": false,
+    "alpha": 0.012419
+   },
+   {
+    "area": "order_items.order_item_id",
+    "metric": "marginal_tvd",
+    "value": 0.1201,
+    "limit": 0.08,
+    "pass": false,
+    "alpha": 0.0
+   },
+   {
+    "area": "order_payments.joined",
+    "metric": "join_assoc_max_z",
+    "value": 12.4085,
+    "limit": 3.587,
+    "pass": false,
+    "alpha": 0.01
+   },
+   {
+    "area": "order_items: pairs (order_id, product_id)",
+    "metric": "pair_repeat_share_diff",
+    "value": 0.0687,
+    "limit": 0.0327,
+    "pass": false,
+    "alpha": 0.0027
+   }
+  ]
+ },
+ "exit_code": 0
+}

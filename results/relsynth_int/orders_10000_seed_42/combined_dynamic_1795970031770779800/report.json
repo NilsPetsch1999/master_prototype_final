@@ -1,0 +1,427 @@
+{
+  "method": "relsynth",
+  "variant": "combined_dynamic",
+  "settings_overrides": {
+    "marginals": {
+      "max_levels": 20000
+    },
+    "facts": {
+      "pairs": "occupancy"
+    }
+  },
+  "identifier_type": "int",
+  "external_postprocessing_applied": false,
+  "relsynth_version": "2.2.0",
+  "python_version": "3.10.10 (tags/v3.10.10:aad5f6a, Feb  7 2023, 17:20:36) [MSC v.1929 64 bit (AMD64)]",
+  "run_id": "combined_dynamic_1795970031770779800",
+  "started_at": "2026-11-29T17:33:51.780813",
+  "reference_orders": 10000,
+  "reference_seed": 42,
+  "generation_seed": 42,
+  "scale": 1.0,
+  "status": "completed",
+  "timings_seconds": {
+    "configuration": 0.03303530008997768,
+    "reference_loading": 0.10038169997278601,
+    "configuration_validation": 2.8149829000467435,
+    "relsynth_run": 68.39080159994774,
+    "synthetic_loading": 0.05494339996948838,
+    "integrity_validation": 0.01866089995019138,
+    "identifier_validation": 0.07799120002891868,
+    "total": 71.51026769995224
+  },
+  "configuration": "C:\\Master-Thesis-Prototype\\master_prototype\\results\\relsynth_int\\orders_10000_seed_42\\combined_dynamic_1795970031770779800\\spec.yaml",
+  "command": [
+    "C:\\Master-Thesis-Prototype\\master_prototype\\.venv_relsynth\\Scripts\\relsynth.exe",
+    "run",
+    "C:\\Master-Thesis-Prototype\\master_prototype\\results\\relsynth_int\\orders_10000_seed_42\\combined_dynamic_1795970031770779800\\spec.yaml",
+    "--scale",
+    "1.0",
+    "--seed",
+    "42",
+    "--datasets",
+    "1",
+    "--mode",
+    "draw",
+    "--no-privacy",
+    "--no-privacy-check",
+    "--report",
+    "C:\\Master-Thesis-Prototype\\master_prototype\\results\\relsynth_int\\orders_10000_seed_42\\combined_dynamic_1795970031770779800\\scorecard.md",
+    "--bundle",
+    "C:\\Master-Thesis-Prototype\\master_prototype\\results\\relsynth_int\\orders_10000_seed_42\\combined_dynamic_1795970031770779800\\diagnostics",
+    "--json",
+    "--log-level",
+    "info"
+  ],
+  "relsynth_exit_code": 0,
+  "internal_quality_gate_failed": false,
+  "relsynth_internal_report": {
+    "command": "run",
+    "version": "2.2.0",
+    "bundle": "C:\\Master-Thesis-Prototype\\master_prototype\\results\\relsynth_int\\orders_10000_seed_42\\combined_dynamic_1795970031770779800\\diagnostics",
+    "seconds": 65.7,
+    "rows": {
+      "customers": 10000,
+      "order_items": 11296,
+      "order_payments": 10460,
+      "orders": 10000,
+      "products": 6734
+    },
+    "pushdown": {
+      "mode": "auto",
+      "sample_rows": 500000,
+      "pushed": {},
+      "loaded": [
+        "customers",
+        "order_items",
+        "order_payments",
+        "orders",
+        "products"
+      ],
+      "reasons": {}
+    },
+    "errors": [],
+    "written": [
+      {
+        "kind": "parquet",
+        "path": "C:/Master-Thesis-Prototype/master_prototype/results/relsynth_int/orders_10000_seed_42/combined_dynamic_1795970031770779800/raw"
+      }
+    ],
+    "scorecard": {
+      "passed": 108,
+      "total": 116,
+      "score": 0.931034,
+      "failed": [
+        {
+          "area": "customers",
+          "metric": "association_max_diff",
+          "value": 0.654,
+          "limit": 0.15,
+          "pass": false,
+          "alpha": 0.012419
+        },
+        {
+          "area": "order_items.order_item_id",
+          "metric": "marginal_tvd",
+          "value": 0.095,
+          "limit": 0.08,
+          "pass": false,
+          "alpha": 0.0
+        },
+        {
+          "area": "order_payments",
+          "metric": "association_max_diff",
+          "value": 0.1964,
+          "limit": 0.15,
+          "pass": false,
+          "alpha": 0.012419
+        },
+        {
+          "area": "products",
+          "metric": "association_max_diff",
+          "value": 0.2524,
+          "limit": 0.15,
+          "pass": false,
+          "alpha": 0.012419
+        },
+        {
+          "area": "order_items.joined",
+          "metric": "join_assoc_max_z",
+          "value": 5.1055,
+          "limit": 3.634,
+          "pass": false,
+          "alpha": 0.01
+        },
+        {
+          "area": "order_payments.joined",
+          "metric": "join_assoc_max_z",
+          "value": 21.3091,
+          "limit": 3.587,
+          "pass": false,
+          "alpha": 0.01
+        },
+        {
+          "area": "order_items",
+          "metric": "rows_removed_share",
+          "value": 0.0124,
+          "limit": 0.01,
+          "pass": false
+        },
+        {
+          "area": "order_items: pairs (order_id, product_id)",
+          "metric": "pair_repeat_share_diff",
+          "value": 0.0179,
+          "limit": 0.0107,
+          "pass": false,
+          "alpha": 0.002638
+        }
+      ]
+    },
+    "exit_code": 0
+  },
+  "validation": {
+    "tables": {
+      "customers": {
+        "reference_rows": 10000,
+        "synthetic_rows": 10000,
+        "row_difference": 0,
+        "row_difference_percent": 0.0,
+        "primary_key": [
+          "customer_id"
+        ],
+        "duplicate_keys": 0,
+        "null_keys": 0,
+        "missing_columns": [],
+        "additional_columns": [],
+        "missing_key_columns": []
+      },
+      "orders": {
+        "reference_rows": 10000,
+        "synthetic_rows": 10000,
+        "row_difference": 0,
+        "row_difference_percent": 0.0,
+        "primary_key": [
+          "order_id"
+        ],
+        "duplicate_keys": 0,
+        "null_keys": 0,
+        "missing_columns": [],
+        "additional_columns": [],
+        "missing_key_columns": []
+      },
+      "products": {
+        "reference_rows": 6734,
+        "synthetic_rows": 6734,
+        "row_difference": 0,
+        "row_difference_percent": 0.0,
+        "primary_key": [
+          "product_id"
+        ],
+        "duplicate_keys": 0,
+        "null_keys": 0,
+        "missing_columns": [],
+        "additional_columns": [],
+        "missing_key_columns": []
+      },
+      "order_items": {
+        "reference_rows": 11236,
+        "synthetic_rows": 11296,
+        "row_difference": 60,
+        "row_difference_percent": 0.533997864008544,
+        "primary_key": [
+          "order_id",
+          "order_item_id"
+        ],
+        "duplicate_keys": 0,
+        "null_keys": 0,
+        "missing_columns": [],
+        "additional_columns": [],
+        "missing_key_columns": []
+      },
+      "order_payments": {
+        "reference_rows": 10465,
+        "synthetic_rows": 10460,
+        "row_difference": -5,
+        "row_difference_percent": -0.047778308647873864,
+        "primary_key": [
+          "order_id",
+          "payment_sequential"
+        ],
+        "duplicate_keys": 0,
+        "null_keys": 0,
+        "missing_columns": [],
+        "additional_columns": [],
+        "missing_key_columns": []
+      }
+    },
+    "relationships": {
+      "orders.customer_id->customers.customer_id": {
+        "total_foreign_keys": 10000,
+        "invalid_foreign_keys": 0,
+        "valid_rate_percent": 100.0,
+        "valid": true
+      },
+      "order_items.order_id->orders.order_id": {
+        "total_foreign_keys": 11296,
+        "invalid_foreign_keys": 0,
+        "valid_rate_percent": 100.0,
+        "valid": true
+      },
+      "order_items.product_id->products.product_id": {
+        "total_foreign_keys": 11296,
+        "invalid_foreign_keys": 0,
+        "valid_rate_percent": 100.0,
+        "valid": true
+      },
+      "order_payments.order_id->orders.order_id": {
+        "total_foreign_keys": 10460,
+        "invalid_foreign_keys": 0,
+        "valid_rate_percent": 100.0,
+        "valid": true
+      }
+    },
+    "total_reference_rows": 48435,
+    "total_synthetic_rows": 48490,
+    "integrity_valid": true,
+    "schema_valid": true,
+    "row_counts_match": false
+  },
+  "identifier_validation": {
+    "customers.customer_id": {
+      "dtype": "Int64",
+      "rows": 10000,
+      "distinct_values": 10000,
+      "reference_distinct_values": 10000,
+      "native_integer_dtype": true,
+      "non_numeric_values": 0,
+      "non_integer_values": 0,
+      "outside_unsigned_range": 0,
+      "zero_identifiers": 0,
+      "null_values": 0,
+      "integer_compatible": true,
+      "reference_subset_overlap_rows": 971,
+      "reference_subset_overlap_distinct": 971,
+      "minimum": 1,
+      "maximum": 10000
+    },
+    "customers.customer_unique_id": {
+      "dtype": "object",
+      "rows": 10000,
+      "distinct_values": 4926,
+      "reference_distinct_values": 9965,
+      "native_integer_dtype": false,
+      "non_numeric_values": 0,
+      "non_integer_values": 0,
+      "outside_unsigned_range": 0,
+      "zero_identifiers": 0,
+      "null_values": 0,
+      "integer_compatible": true,
+      "reference_subset_overlap_rows": 10000,
+      "reference_subset_overlap_distinct": 4926,
+      "minimum": 16,
+      "maximum": 96079
+    },
+    "orders.order_id": {
+      "dtype": "Int64",
+      "rows": 10000,
+      "distinct_values": 10000,
+      "reference_distinct_values": 10000,
+      "native_integer_dtype": true,
+      "non_numeric_values": 0,
+      "non_integer_values": 0,
+      "outside_unsigned_range": 0,
+      "zero_identifiers": 0,
+      "null_values": 0,
+      "integer_compatible": true,
+      "reference_subset_overlap_rows": 1002,
+      "reference_subset_overlap_distinct": 1002,
+      "minimum": 1,
+      "maximum": 10000
+    },
+    "orders.customer_id": {
+      "dtype": "Int64",
+      "rows": 10000,
+      "distinct_values": 10000,
+      "reference_distinct_values": 10000,
+      "native_integer_dtype": true,
+      "non_numeric_values": 0,
+      "non_integer_values": 0,
+      "outside_unsigned_range": 0,
+      "zero_identifiers": 0,
+      "null_values": 0,
+      "integer_compatible": true,
+      "reference_subset_overlap_rows": 971,
+      "reference_subset_overlap_distinct": 971,
+      "minimum": 1,
+      "maximum": 10000
+    },
+    "products.product_id": {
+      "dtype": "Int64",
+      "rows": 6734,
+      "distinct_values": 6734,
+      "reference_distinct_values": 6734,
+      "native_integer_dtype": true,
+      "non_numeric_values": 0,
+      "non_integer_values": 0,
+      "outside_unsigned_range": 0,
+      "zero_identifiers": 0,
+      "null_values": 0,
+      "integer_compatible": true,
+      "reference_subset_overlap_rows": 1332,
+      "reference_subset_overlap_distinct": 1332,
+      "minimum": 1,
+      "maximum": 6734
+    },
+    "order_items.order_id": {
+      "dtype": "Int64",
+      "rows": 11296,
+      "distinct_values": 9955,
+      "reference_distinct_values": 9923,
+      "native_integer_dtype": true,
+      "non_numeric_values": 0,
+      "non_integer_values": 0,
+      "outside_unsigned_range": 0,
+      "zero_identifiers": 0,
+      "null_values": 0,
+      "integer_compatible": true,
+      "reference_subset_overlap_rows": 1127,
+      "reference_subset_overlap_distinct": 987,
+      "minimum": 1,
+      "maximum": 10000
+    },
+    "order_items.product_id": {
+      "dtype": "Int64",
+      "rows": 11296,
+      "distinct_values": 6706,
+      "reference_distinct_values": 6734,
+      "native_integer_dtype": true,
+      "non_numeric_values": 0,
+      "non_integer_values": 0,
+      "outside_unsigned_range": 0,
+      "zero_identifiers": 0,
+      "null_values": 0,
+      "integer_compatible": true,
+      "reference_subset_overlap_rows": 2153,
+      "reference_subset_overlap_distinct": 1328,
+      "minimum": 1,
+      "maximum": 6734
+    },
+    "order_items.seller_id": {
+      "dtype": "object",
+      "rows": 11296,
+      "distinct_values": 1280,
+      "reference_distinct_values": 1666,
+      "native_integer_dtype": false,
+      "non_numeric_values": 0,
+      "non_integer_values": 0,
+      "outside_unsigned_range": 0,
+      "zero_identifiers": 0,
+      "null_values": 0,
+      "integer_compatible": true,
+      "reference_subset_overlap_rows": 11296,
+      "reference_subset_overlap_distinct": 1280,
+      "minimum": 2,
+      "maximum": 3095
+    },
+    "order_payments.order_id": {
+      "dtype": "Int64",
+      "rows": 10460,
+      "distinct_values": 10000,
+      "reference_distinct_values": 10000,
+      "native_integer_dtype": true,
+      "non_numeric_values": 0,
+      "non_integer_values": 0,
+      "outside_unsigned_range": 0,
+      "zero_identifiers": 0,
+      "null_values": 0,
+      "integer_compatible": true,
+      "reference_subset_overlap_rows": 1040,
+      "reference_subset_overlap_distinct": 1002,
+      "minimum": 1,
+      "maximum": 10000
+    }
+  },
+  "integer_identifiers_compatible": true,
+  "all_identifiers_native_integer": false,
+  "finished_at": "2026-11-29T17:35:03.281508"
+}

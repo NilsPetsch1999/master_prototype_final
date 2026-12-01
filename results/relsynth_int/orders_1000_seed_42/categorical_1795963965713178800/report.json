@@ -1,0 +1,30 @@
+{
+  "method": "relsynth",
+  "variant": "categorical",
+  "settings_overrides": {
+    "marginals": {
+      "max_levels": 2000
+    }
+  },
+  "identifier_type": "int",
+  "external_postprocessing_applied": false,
+  "relsynth_version": "2.2.0",
+  "python_version": "3.10.10 (tags/v3.10.10:aad5f6a, Feb  7 2023, 17:20:36) [MSC v.1929 64 bit (AMD64)]",
+  "run_id": "categorical_1795963965713178800",
+  "started_at": "2026-11-29T15:52:45.732209",
+  "reference_orders": 1000,
+  "reference_seed": 42,
+  "generation_seed": 42,
+  "scale": 1.0,
+  "status": "failed",
+  "timings_seconds": {
+    "configuration": 0.023471799911931157,
+    "reference_loading": 0.6968189999461174,
+    "total": 0.7595404000021517
+  },
+  "configuration": "C:\\Master-Thesis-Prototype\\master_prototype\\results\\relsynth_int\\orders_1000_seed_42\\categorical_1795963965713178800\\spec.yaml",
+  "failed_stage": "configuration_validation",
+  "error": "[WinError 2] Das System kann die angegebene Datei nicht finden",
+  "traceback": "Traceback (most recent call last):\n  File \"C:\\Master-Thesis-Prototype\\master_prototype\\src\\synthesize_relsynth_sensitivity.py\", line 457, in main\n    validation = subprocess.run(\n  File \"C:\\Users\\Nils_\\AppData\\Local\\Programs\\Python\\Python310\\lib\\subprocess.py\", line 503, in run\n    with Popen(*popenargs, **kwargs) as process:\n  File \"C:\\Users\\Nils_\\AppData\\Local\\Programs\\Python\\Python310\\lib\\subprocess.py\", line 971, in __init__\n    self._execute_child(args, executable, preexec_fn, close_fds,\n  File \"C:\\Users\\Nils_\\AppData\\Local\\Programs\\Python\\Python310\\lib\\subprocess.py\", line 1440, in _execute_child\n    hp, ht, pid, tid = _winapi.CreateProcess(executable, args,\nFileNotFoundError: [WinError 2] Das System kann die angegebene Datei nicht finden\n",
+  "finished_at": "2026-11-29T15:52:46.473518"
+}

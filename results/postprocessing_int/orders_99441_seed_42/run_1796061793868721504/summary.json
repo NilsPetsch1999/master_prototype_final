@@ -1,0 +1,107 @@
+{
+  "masked": {
+    "source": "/mnt/c/Master-Thesis-Prototype/master_prototype/results/masked_int/orders_99441_seed_42/mask_seed_42_1796009427224589189/restored",
+    "rows": 448369,
+    "datatype_classification_before": {
+      "compatible": 2661097,
+      "null_allowed": 7356,
+      "lossless_conversion": 228819
+    },
+    "remapped_distinct_by_namespace": {
+      "customer": 0,
+      "order": 0,
+      "product": 0,
+      "unique_customer": 0,
+      "seller": 0
+    },
+    "duplicate_pk_before_repair": 0,
+    "changed_sequence_cells": 0,
+    "duplicate_pk_after_repair": 0,
+    "timing_seconds": {
+      "load": 0.9252840280532837,
+      "normalization": 223.25849664502311,
+      "normalization_validation": 33.649079540977255,
+      "repair_including_validation": 97.88881901791319,
+      "parquet_write_both_stages": 9.896929634967819
+    }
+  },
+  "relsynth": {
+    "source": "/mnt/c/Master-Thesis-Prototype/master_prototype/results/relsynth_int/orders_99441_seed_42/combined_dynamic_1796014501392039900/raw",
+    "rows": 447553,
+    "datatype_classification_before": {
+      "compatible": 1966969,
+      "lossless_conversion": 440059,
+      "precision_adjustment": 477312,
+      "null_allowed": 7228
+    },
+    "remapped_distinct_by_namespace": {
+      "customer": 0,
+      "order": 0,
+      "product": 0,
+      "unique_customer": 0,
+      "seller": 0
+    },
+    "duplicate_pk_before_repair": 0,
+    "changed_sequence_cells": 0,
+    "duplicate_pk_after_repair": 0,
+    "timing_seconds": {
+      "load": 1.4995592921040952,
+      "normalization": 149.55749962700065,
+      "normalization_validation": 22.136510298005305,
+      "repair_including_validation": 55.770463566994295,
+      "parquet_write_both_stages": 4.544305077986792
+    }
+  },
+  "argn": {
+    "source": "/mnt/c/Master-Thesis-Prototype/master_prototype/results/argn_int/orders_99441_seed_42/1796015637522893586/restored",
+    "rows": 449764,
+    "datatype_classification_before": {
+      "identifier_remapping": 663183,
+      "lossless_conversion": 213419,
+      "compatible": 2022978,
+      "null_allowed": 7323
+    },
+    "remapped_distinct_by_namespace": {
+      "customer": 99441,
+      "order": 99441,
+      "product": 32951,
+      "unique_customer": 0,
+      "seller": 0
+    },
+    "duplicate_pk_before_repair": 147,
+    "changed_sequence_cells": 147,
+    "duplicate_pk_after_repair": 0,
+    "timing_seconds": {
+      "load": 0.7887242080178112,
+      "normalization": 124.96518456703052,
+      "normalization_validation": 20.907795717939734,
+      "repair_including_validation": 51.18028193106875,
+      "parquet_write_both_stages": 3.120771653018892
+    }
+  },
+  "grdm": {
+    "source": "/mnt/c/Master-Thesis-Prototype/master_prototype/results/grdm_int/orders_99441_seed_42/pilot_99441_linear_5000_seed_42/restored",
+    "rows": 447557,
+    "datatype_classification_before": {
+      "compatible": 2885470,
+      "null_allowed": 6306
+    },
+    "remapped_distinct_by_namespace": {
+      "customer": 0,
+      "order": 0,
+      "product": 0,
+      "unique_customer": 0,
+      "seller": 0
+    },
+    "duplicate_pk_before_repair": 15764,
+    "changed_sequence_cells": 15764,
+    "duplicate_pk_after_repair": 0,
+    "timing_seconds": {
+      "load": 0.37625325797125697,
+      "normalization": 109.45540701400023,
+      "normalization_validation": 17.705688992049545,
+      "repair_including_validation": 49.72045770904515,
+      "parquet_write_both_stages": 3.0219151959754527
+    }
+  }
+}

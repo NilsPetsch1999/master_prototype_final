@@ -1,0 +1,173 @@
+{
+    "tables": {
+        "customers": {
+            "columns": {
+                "customer_id": {
+                    "sdtype": "id",
+                    "regex_format": "[0-9a-f]{32}"
+                },
+                "customer_unique_id": {
+                    "sdtype": "categorical"
+                },
+                "customer_zip_code_prefix": {
+                    "sdtype": "categorical"
+                },
+                "customer_city": {
+                    "sdtype": "categorical"
+                },
+                "customer_state": {
+                    "sdtype": "categorical"
+                }
+            },
+            "primary_key": "customer_id"
+        },
+        "orders": {
+            "columns": {
+                "order_id": {
+                    "sdtype": "id",
+                    "regex_format": "[0-9a-f]{32}"
+                },
+                "customer_id": {
+                    "sdtype": "id",
+                    "regex_format": "[0-9a-f]{32}"
+                },
+                "order_status": {
+                    "sdtype": "categorical"
+                },
+                "order_purchase_timestamp": {
+                    "sdtype": "datetime"
+                },
+                "order_approved_at": {
+                    "sdtype": "datetime"
+                },
+                "order_delivered_carrier_date": {
+                    "sdtype": "datetime"
+                },
+                "order_delivered_customer_date": {
+                    "sdtype": "datetime"
+                },
+                "order_estimated_delivery_date": {
+                    "sdtype": "datetime"
+                }
+            },
+            "primary_key": "order_id"
+        },
+        "products": {
+            "columns": {
+                "product_id": {
+                    "sdtype": "id",
+                    "regex_format": "[0-9a-f]{32}"
+                },
+                "product_category_name": {
+                    "sdtype": "categorical"
+                },
+                "product_name_lenght": {
+                    "sdtype": "numerical"
+                },
+                "product_description_lenght": {
+                    "sdtype": "numerical"
+                },
+                "product_photos_qty": {
+                    "sdtype": "numerical"
+                },
+                "product_weight_g": {
+                    "sdtype": "numerical"
+                },
+                "product_length_cm": {
+                    "sdtype": "numerical"
+                },
+                "product_height_cm": {
+                    "sdtype": "numerical"
+                },
+                "product_width_cm": {
+                    "sdtype": "numerical"
+                }
+            },
+            "primary_key": "product_id"
+        },
+        "order_items": {
+            "columns": {
+                "synthetic_item_id": {
+                    "sdtype": "id",
+                    "regex_format": "ITEM_[0-9]{8}"
+                },
+                "order_id": {
+                    "sdtype": "id",
+                    "regex_format": "[0-9a-f]{32}"
+                },
+                "order_item_id": {
+                    "sdtype": "numerical"
+                },
+                "product_id": {
+                    "sdtype": "id",
+                    "regex_format": "[0-9a-f]{32}"
+                },
+                "seller_id": {
+                    "sdtype": "categorical"
+                },
+                "shipping_limit_date": {
+                    "sdtype": "datetime"
+                },
+                "price": {
+                    "sdtype": "numerical"
+                },
+                "freight_value": {
+                    "sdtype": "numerical"
+                }
+            },
+            "primary_key": "synthetic_item_id"
+        },
+        "order_payments": {
+            "columns": {
+                "synthetic_payment_id": {
+                    "sdtype": "id",
+                    "regex_format": "PAYMENT_[0-9]{8}"
+                },
+                "order_id": {
+                    "sdtype": "id",
+                    "regex_format": "[0-9a-f]{32}"
+                },
+                "payment_sequential": {
+                    "sdtype": "numerical"
+                },
+                "payment_type": {
+                    "sdtype": "categorical"
+                },
+                "payment_installments": {
+                    "sdtype": "numerical"
+                },
+                "payment_value": {
+                    "sdtype": "numerical"
+                }
+            },
+            "primary_key": "synthetic_payment_id"
+        }
+    },
+    "relationships": [
+        {
+            "parent_table_name": "customers",
+            "child_table_name": "orders",
+            "parent_primary_key": "customer_id",
+            "child_foreign_key": "customer_id"
+        },
+        {
+            "parent_table_name": "orders",
+            "child_table_name": "order_items",
+            "parent_primary_key": "order_id",
+            "child_foreign_key": "order_id"
+        },
+        {
+            "parent_table_name": "products",
+            "child_table_name": "order_items",
+            "parent_primary_key": "product_id",
+            "child_foreign_key": "product_id"
+        },
+        {
+            "parent_table_name": "orders",
+            "child_table_name": "order_payments",
+            "parent_primary_key": "order_id",
+            "child_foreign_key": "order_id"
+        }
+    ],
+    "METADATA_SPEC_VERSION": "V2"
+}

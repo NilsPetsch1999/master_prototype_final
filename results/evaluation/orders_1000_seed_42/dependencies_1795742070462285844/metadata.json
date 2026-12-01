@@ -1,0 +1,7 @@
+{
+  "nullability_scope": "primary keys plus explicitly supplied required columns; other nullability not verified against DDL",
+  "additional_required_columns": [],
+  "stage": "available pilot outputs before external repair; model-specific restoration differs",
+  "dependency_policy": "pairwise complete observations; minimum 10 per group; bias-corrected Cramers V; reference-defined conditional groups; ambiguous parent matches excluded and audited; no combined score",
+  "distribution_policy": "non-null marginals; IDs excluded from KS/TVD; no composite score"
+}

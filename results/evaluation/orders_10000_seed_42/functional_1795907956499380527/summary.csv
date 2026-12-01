@@ -1,0 +1,4 @@
+method,rows,pk_duplicates,null_pk_rows,orphan_fk_occurrences,null_fk_occurrences,type_violations,compatible,lossless_conversion,precision_adjustment,identifier_remapping,out_of_range,invalid_value,null_allowed,null_constraint_violation,reference_present_scenarios,covered_reference_scenarios,key_integrity_valid
+reference,48435,0,0,0,0,0,273848,46778,0,0,0,0,957,0,16,16,True
+hma_categorical_original,48435,2048,0,0,0,0,280468,40151,0,0,0,0,964,0,16,16,False
+hma_categorical_repaired,48435,0,0,0,0,0,280468,40151,0,0,0,0,964,0,16,16,True

@@ -1,0 +1,113 @@
+{
+  "method": "HMA",
+  "variant": "monetary",
+  "generation_seed_requested": 42,
+  "identifier_type": "int",
+  "sdv_version": "1.17.0",
+  "pandas_version": "2.2.3",
+  "run_id": "monetary_1795890659714143400",
+  "started_at": "2026-11-28T19:30:59.715649",
+  "requested_orders": 1000,
+  "subset_seed": 42,
+  "scale": 1.0,
+  "input_directory": "C:\\Master-Thesis-Prototype\\master_prototype\\data\\prepared_int\\orders_1000_seed_42",
+  "metadata_path": "C:\\Master-Thesis-Prototype\\master_prototype\\config\\hma_int\\metadata_1000_seed_42.json",
+  "output_directory": "C:\\Master-Thesis-Prototype\\master_prototype\\results\\hma_int\\orders_1000_seed_42\\monetary_1795890659714143400",
+  "external_postprocessing_applied": false,
+  "status": "failed",
+  "timings_seconds": {
+    "data_preparation": 0.2851268999511376,
+    "metadata_validation": 10.697649099980481,
+    "initialization": 0.05643310002051294,
+    "training": 179.8630771000171,
+    "total": 191.2946840999648
+  },
+  "training_rows": {
+    "customers": 1000,
+    "orders": 1000,
+    "products": 935,
+    "order_items": 1135,
+    "order_payments": 1053
+  },
+  "categorical_changes": {},
+  "monetary_distributions": {
+    "order_items": {
+      "price": "gamma",
+      "freight_value": "gamma"
+    },
+    "order_payments": {
+      "payment_value": "gamma"
+    }
+  },
+  "table_parameters": {
+    "customers": {
+      "synthesizer_name": "GaussianCopulaSynthesizer",
+      "synthesizer_parameters": {
+        "enforce_min_max_values": true,
+        "enforce_rounding": true,
+        "locales": [
+          "en_US"
+        ],
+        "numerical_distributions": {},
+        "default_distribution": "beta"
+      }
+    },
+    "orders": {
+      "synthesizer_name": "GaussianCopulaSynthesizer",
+      "synthesizer_parameters": {
+        "enforce_min_max_values": true,
+        "enforce_rounding": true,
+        "locales": [
+          "en_US"
+        ],
+        "numerical_distributions": {},
+        "default_distribution": "beta"
+      }
+    },
+    "products": {
+      "synthesizer_name": "GaussianCopulaSynthesizer",
+      "synthesizer_parameters": {
+        "enforce_min_max_values": true,
+        "enforce_rounding": true,
+        "locales": [
+          "en_US"
+        ],
+        "numerical_distributions": {},
+        "default_distribution": "beta"
+      }
+    },
+    "order_items": {
+      "synthesizer_name": "GaussianCopulaSynthesizer",
+      "synthesizer_parameters": {
+        "enforce_min_max_values": true,
+        "enforce_rounding": true,
+        "locales": [
+          "en_US"
+        ],
+        "numerical_distributions": {
+          "price": "gamma",
+          "freight_value": "gamma"
+        },
+        "default_distribution": "beta"
+      }
+    },
+    "order_payments": {
+      "synthesizer_name": "GaussianCopulaSynthesizer",
+      "synthesizer_parameters": {
+        "enforce_min_max_values": true,
+        "enforce_rounding": true,
+        "locales": [
+          "en_US"
+        ],
+        "numerical_distributions": {
+          "payment_value": "gamma"
+        },
+        "default_distribution": "beta"
+      }
+    }
+  },
+  "failed_stage": "generation",
+  "error_type": "TypeError",
+  "error_message": "_parse_args() got an unexpected keyword argument 'b'",
+  "finished_at": "2026-11-28T19:34:11.010367"
+}

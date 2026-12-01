@@ -1,0 +1,104 @@
+{
+ "command": "run",
+ "version": "2.2.0",
+ "bundle": "C:\\Master-Thesis-Prototype\\master_prototype\\results\\relsynth_int\\orders_10000_seed_42\\combined_dynamic_1795970031770779800\\diagnostics",
+ "seconds": 65.7,
+ "rows": {
+  "customers": 10000,
+  "order_items": 11296,
+  "order_payments": 10460,
+  "orders": 10000,
+  "products": 6734
+ },
+ "pushdown": {
+  "mode": "auto",
+  "sample_rows": 500000,
+  "pushed": {},
+  "loaded": [
+   "customers",
+   "order_items",
+   "order_payments",
+   "orders",
+   "products"
+  ],
+  "reasons": {}
+ },
+ "errors": [],
+ "written": [
+  {
+   "kind": "parquet",
+   "path": "C:/Master-Thesis-Prototype/master_prototype/results/relsynth_int/orders_10000_seed_42/combined_dynamic_1795970031770779800/raw"
+  }
+ ],
+ "scorecard": {
+  "passed": 108,
+  "total": 116,
+  "score": 0.931034,
+  "failed": [
+   {
+    "area": "customers",
+    "metric": "association_max_diff",
+    "value": 0.654,
+    "limit": 0.15,
+    "pass": false,
+    "alpha": 0.012419
+   },
+   {
+    "area": "order_items.order_item_id",
+    "metric": "marginal_tvd",
+    "value": 0.095,
+    "limit": 0.08,
+    "pass": false,
+    "alpha": 0.0
+   },
+   {
+    "area": "order_payments",
+    "metric": "association_max_diff",
+    "value": 0.1964,
+    "limit": 0.15,
+    "pass": false,
+    "alpha": 0.012419
+   },
+   {
+    "area": "products",
+    "metric": "association_max_diff",
+    "value": 0.2524,
+    "limit": 0.15,
+    "pass": false,
+    "alpha": 0.012419
+   },
+   {
+    "area": "order_items.joined",
+    "metric": "join_assoc_max_z",
+    "value": 5.1055,
+    "limit": 3.634,
+    "pass": false,
+    "alpha": 0.01
+   },
+   {
+    "area": "order_payments.joined",
+    "metric": "join_assoc_max_z",
+    "value": 21.3091,
+    "limit": 3.587,
+    "pass": false,
+    "alpha": 0.01
+   },
+   {
+    "area": "order_items",
+    "metric": "rows_removed_share",
+    "value": 0.0124,
+    "limit": 0.01,
+    "pass": false
+   },
+   {
+    "area": "order_items: pairs (order_id, product_id)",
+    "metric": "pair_repeat_share_diff",
+    "value": 0.0179,
+    "limit": 0.0107,
+    "pass": false,
+    "alpha": 0.002638
+   }
+  ]
+ },
+ "exit_code": 0
+}

@@ -1,0 +1,112 @@
+{
+ "command": "run",
+ "version": "2.2.0",
+ "bundle": "C:\\Master-Thesis-Prototype\\master_prototype\\results\\relsynth_int\\orders_50000_seed_42\\combined_dynamic_1796014239263531900\\diagnostics",
+ "seconds": 237.6,
+ "rows": {
+  "customers": 50000,
+  "order_items": 56102,
+  "order_payments": 52306,
+  "orders": 50000,
+  "products": 21428
+ },
+ "pushdown": {
+  "mode": "auto",
+  "sample_rows": 500000,
+  "pushed": {},
+  "loaded": [
+   "customers",
+   "order_items",
+   "order_payments",
+   "orders",
+   "products"
+  ],
+  "reasons": {}
+ },
+ "errors": [],
+ "written": [
+  {
+   "kind": "parquet",
+   "path": "C:/Master-Thesis-Prototype/master_prototype/results/relsynth_int/orders_50000_seed_42/combined_dynamic_1796014239263531900/raw"
+  }
+ ],
+ "scorecard": {
+  "passed": 107,
+  "total": 116,
+  "score": 0.922414,
+  "failed": [
+   {
+    "area": "customers",
+    "metric": "association_max_diff",
+    "value": 0.7427,
+    "limit": 0.15,
+    "pass": false,
+    "alpha": 0.012419
+   },
+   {
+    "area": "order_items.order_item_id",
+    "metric": "marginal_tvd",
+    "value": 0.0929,
+    "limit": 0.08,
+    "pass": false,
+    "alpha": 0.0
+   },
+   {
+    "area": "order_items",
+    "metric": "association_max_diff",
+    "value": 0.1589,
+    "limit": 0.15,
+    "pass": false,
+    "alpha": 0.012419
+   },
+   {
+    "area": "order_payments",
+    "metric": "association_max_diff",
+    "value": 0.1816,
+    "limit": 0.15,
+    "pass": false,
+    "alpha": 0.012419
+   },
+   {
+    "area": "products",
+    "metric": "association_max_diff",
+    "value": 0.2589,
+    "limit": 0.15,
+    "pass": false,
+    "alpha": 0.012419
+   },
+   {
+    "area": "order_items.joined",
+    "metric": "join_assoc_max_z",
+    "value": 7.7915,
+    "limit": 3.634,
+    "pass": false,
+    "alpha": 0.01
+   },
+   {
+    "area": "order_payments.joined",
+    "metric": "join_assoc_max_z",
+    "value": 45.9486,
+    "limit": 3.587,
+    "pass": false,
+    "alpha": 0.01
+   },
+   {
+    "area": "order_items",
+    "metric": "rows_removed_share",
+    "value": 0.0124,
+    "limit": 0.01,
+    "pass": false
+   },
+   {
+    "area": "order_items: pairs (order_id, product_id)",
+    "metric": "pair_repeat_share_diff",
+    "value": 0.02,
+    "limit": 0.01,
+    "pass": false,
+    "alpha": 0.0
+   }
+  ]
+ },
+ "exit_code": 0
+}

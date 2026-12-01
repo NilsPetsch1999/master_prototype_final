@@ -1,0 +1,234 @@
+{
+  "method": "relsynth",
+  "relsynth_version": "2.2.0",
+  "python_version": "3.10.10 (tags/v3.10.10:aad5f6a, Feb  7 2023, 17:20:36) [MSC v.1929 64 bit (AMD64)]",
+  "run_id": "1795487714286608600",
+  "started_at": "2026-11-24T03:35:14.306765",
+  "reference_orders": 1000,
+  "reference_seed": 42,
+  "generation_seed": 42,
+  "scale": 1.0,
+  "status": "completed",
+  "timings_seconds": {
+    "configuration": 0.06773609999800101,
+    "reference_loading": 0.2132642999640666,
+    "configuration_validation": 3.165011400007643,
+    "relsynth_run": 15.29875820002053,
+    "synthetic_loading": 0.049035799980629236,
+    "integrity_validation": 0.010835799970664084,
+    "total": 18.831306100008078
+  },
+  "configuration": "C:\\Master-Thesis-Prototype\\master_prototype\\results\\relsynth\\orders_1000_seed_42\\1795487714286608600\\spec.yaml",
+  "command": [
+    "relsynth",
+    "run",
+    "C:\\Master-Thesis-Prototype\\master_prototype\\results\\relsynth\\orders_1000_seed_42\\1795487714286608600\\spec.yaml",
+    "--scale",
+    "1.0",
+    "--seed",
+    "42",
+    "--datasets",
+    "1",
+    "--mode",
+    "draw",
+    "--no-privacy",
+    "--no-privacy-check",
+    "--report",
+    "C:\\Master-Thesis-Prototype\\master_prototype\\results\\relsynth\\orders_1000_seed_42\\1795487714286608600\\scorecard.md",
+    "--bundle",
+    "C:\\Master-Thesis-Prototype\\master_prototype\\results\\relsynth\\orders_1000_seed_42\\1795487714286608600\\diagnostics",
+    "--json",
+    "--log-level",
+    "info"
+  ],
+  "relsynth_exit_code": 0,
+  "internal_quality_gate_failed": false,
+  "relsynth_internal_report": {
+    "command": "run",
+    "version": "2.2.0",
+    "bundle": "C:\\Master-Thesis-Prototype\\master_prototype\\results\\relsynth\\orders_1000_seed_42\\1795487714286608600\\diagnostics",
+    "seconds": 12.9,
+    "rows": {
+      "customers": 1000,
+      "order_items": 1132,
+      "order_payments": 1061,
+      "orders": 1000,
+      "products": 935
+    },
+    "pushdown": {
+      "mode": "auto",
+      "sample_rows": 500000,
+      "pushed": {},
+      "loaded": [
+        "customers",
+        "order_items",
+        "order_payments",
+        "orders",
+        "products"
+      ],
+      "reasons": {}
+    },
+    "errors": [],
+    "written": [
+      {
+        "kind": "parquet",
+        "path": "C:/Master-Thesis-Prototype/master_prototype/results/relsynth/orders_1000_seed_42/1795487714286608600/raw"
+      }
+    ],
+    "scorecard": {
+      "passed": 111,
+      "total": 116,
+      "score": 0.956897,
+      "failed": [
+        {
+          "area": "customers",
+          "metric": "association_max_diff",
+          "value": 0.7746,
+          "limit": 0.2119,
+          "pass": false,
+          "alpha": 0.012419
+        },
+        {
+          "area": "order_items.order_item_id",
+          "metric": "marginal_tvd",
+          "value": 0.1081,
+          "limit": 0.08,
+          "pass": false,
+          "alpha": 0.0
+        },
+        {
+          "area": "order_payments.joined",
+          "metric": "join_assoc_max_z",
+          "value": 12.481,
+          "limit": 3.587,
+          "pass": false,
+          "alpha": 0.01
+        },
+        {
+          "area": "order_items",
+          "metric": "rows_removed_share",
+          "value": 0.0199,
+          "limit": 0.01,
+          "pass": false
+        },
+        {
+          "area": "order_items: pairs (order_id, product_id)",
+          "metric": "pair_repeat_share_diff",
+          "value": 0.0696,
+          "limit": 0.0328,
+          "pass": false,
+          "alpha": 0.002713
+        }
+      ]
+    },
+    "exit_code": 0
+  },
+  "validation": {
+    "tables": {
+      "customers": {
+        "reference_rows": 1000,
+        "synthetic_rows": 1000,
+        "row_difference": 0,
+        "row_difference_percent": 0.0,
+        "primary_key": [
+          "customer_id"
+        ],
+        "duplicate_keys": 0,
+        "null_keys": 0,
+        "missing_columns": [],
+        "additional_columns": [],
+        "missing_key_columns": []
+      },
+      "orders": {
+        "reference_rows": 1000,
+        "synthetic_rows": 1000,
+        "row_difference": 0,
+        "row_difference_percent": 0.0,
+        "primary_key": [
+          "order_id"
+        ],
+        "duplicate_keys": 0,
+        "null_keys": 0,
+        "missing_columns": [],
+        "additional_columns": [],
+        "missing_key_columns": []
+      },
+      "products": {
+        "reference_rows": 935,
+        "synthetic_rows": 935,
+        "row_difference": 0,
+        "row_difference_percent": 0.0,
+        "primary_key": [
+          "product_id"
+        ],
+        "duplicate_keys": 0,
+        "null_keys": 0,
+        "missing_columns": [],
+        "additional_columns": [],
+        "missing_key_columns": []
+      },
+      "order_items": {
+        "reference_rows": 1135,
+        "synthetic_rows": 1132,
+        "row_difference": -3,
+        "row_difference_percent": -0.2643171806167401,
+        "primary_key": [
+          "order_id",
+          "order_item_id"
+        ],
+        "duplicate_keys": 0,
+        "null_keys": 0,
+        "missing_columns": [],
+        "additional_columns": [],
+        "missing_key_columns": []
+      },
+      "order_payments": {
+        "reference_rows": 1053,
+        "synthetic_rows": 1061,
+        "row_difference": 8,
+        "row_difference_percent": 0.7597340930674265,
+        "primary_key": [
+          "order_id",
+          "payment_sequential"
+        ],
+        "duplicate_keys": 0,
+        "null_keys": 0,
+        "missing_columns": [],
+        "additional_columns": [],
+        "missing_key_columns": []
+      }
+    },
+    "relationships": {
+      "orders.customer_id->customers.customer_id": {
+        "total_foreign_keys": 1000,
+        "invalid_foreign_keys": 0,
+        "valid_rate_percent": 100.0,
+        "valid": true
+      },
+      "order_items.order_id->orders.order_id": {
+        "total_foreign_keys": 1132,
+        "invalid_foreign_keys": 0,
+        "valid_rate_percent": 100.0,
+        "valid": true
+      },
+      "order_items.product_id->products.product_id": {
+        "total_foreign_keys": 1132,
+        "invalid_foreign_keys": 0,
+        "valid_rate_percent": 100.0,
+        "valid": true
+      },
+      "order_payments.order_id->orders.order_id": {
+        "total_foreign_keys": 1061,
+        "invalid_foreign_keys": 0,
+        "valid_rate_percent": 100.0,
+        "valid": true
+      }
+    },
+    "total_reference_rows": 5123,
+    "total_synthetic_rows": 5128,
+    "integrity_valid": true,
+    "schema_valid": true,
+    "row_counts_match": false
+  },
+  "finished_at": "2026-11-24T03:35:33.120288"
+}

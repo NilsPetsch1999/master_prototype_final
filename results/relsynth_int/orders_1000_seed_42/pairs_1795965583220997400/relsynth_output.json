@@ -1,0 +1,103 @@
+{
+ "command": "run",
+ "version": "2.2.0",
+ "bundle": "C:\\Master-Thesis-Prototype\\master_prototype\\results\\relsynth_int\\orders_1000_seed_42\\pairs_1795965583220997400\\diagnostics",
+ "seconds": 27.4,
+ "rows": {
+  "customers": 1000,
+  "order_items": 1121,
+  "order_payments": 1040,
+  "orders": 1000,
+  "products": 935
+ },
+ "pushdown": {
+  "mode": "auto",
+  "sample_rows": 500000,
+  "pushed": {},
+  "loaded": [
+   "customers",
+   "order_items",
+   "order_payments",
+   "orders",
+   "products"
+  ],
+  "reasons": {}
+ },
+ "errors": [],
+ "written": [
+  {
+   "kind": "parquet",
+   "path": "C:/Master-Thesis-Prototype/master_prototype/results/relsynth_int/orders_1000_seed_42/pairs_1795965583220997400/raw"
+  }
+ ],
+ "scorecard": {
+  "passed": 109,
+  "total": 117,
+  "score": 0.931624,
+  "failed": [
+   {
+    "area": "customers",
+    "metric": "association_max_diff",
+    "value": 0.8248,
+    "limit": 0.2124,
+    "pass": false,
+    "alpha": 0.012419
+   },
+   {
+    "area": "customers",
+    "metric": "discriminator_auc",
+    "value": 0.6523,
+    "limit": 0.65,
+    "pass": false,
+    "alpha": 0.0
+   },
+   {
+    "area": "order_items.order_item_id",
+    "metric": "marginal_tvd",
+    "value": 0.0943,
+    "limit": 0.08,
+    "pass": false,
+    "alpha": 0.0
+   },
+   {
+    "area": "products",
+    "metric": "association_max_diff",
+    "value": 0.2106,
+    "limit": 0.1791,
+    "pass": false,
+    "alpha": 0.012419
+   },
+   {
+    "area": "order_payments.joined",
+    "metric": "join_assoc_max_z",
+    "value": 11.6289,
+    "limit": 3.587,
+    "pass": false,
+    "alpha": 0.01
+   },
+   {
+    "area": "order_items",
+    "metric": "rows_removed_share",
+    "value": 0.0218,
+    "limit": 0.01,
+    "pass": false
+   },
+   {
+    "area": "order_payments",
+    "metric": "rows_removed_share",
+    "value": 0.0123,
+    "limit": 0.01,
+    "pass": false
+   },
+   {
+    "area": "order_items: pairs (order_id, product_id)",
+    "metric": "pair_repeat_share_diff",
+    "value": 0.0696,
+    "limit": 0.0329,
+    "pass": false,
+    "alpha": 0.002694
+   }
+  ]
+ },
+ "exit_code": 0
+}

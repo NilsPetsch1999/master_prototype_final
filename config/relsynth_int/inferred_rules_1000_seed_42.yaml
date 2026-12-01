@@ -1,0 +1,22 @@
+rules:
+- entity: order_items
+  type: check
+  expr: days(order_id.order_purchase_timestamp) < days(shipping_limit_date)
+- entity: order_items
+  type: check
+  expr: days(order_id.order_approved_at) < days(shipping_limit_date)
+- entity: orders
+  type: check
+  expr: days(order_purchase_timestamp) <= days(order_approved_at)
+- entity: orders
+  type: check
+  expr: days(order_purchase_timestamp) < days(order_delivered_customer_date)
+- entity: orders
+  type: check
+  expr: days(order_purchase_timestamp) < days(order_estimated_delivery_date)
+- entity: orders
+  type: check
+  expr: days(order_approved_at) < days(order_delivered_customer_date)
+- entity: orders
+  type: check
+  expr: days(order_delivered_carrier_date) < days(order_delivered_customer_date)

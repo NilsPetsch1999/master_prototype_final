@@ -1,0 +1,859 @@
+{
+  "status": "passed",
+  "check_only": false,
+  "postprocess_run": "run_1795818338890137504",
+  "datasets": {
+    "reference": {
+      "source": "/mnt/c/Master-Thesis-Prototype/master_prototype/data/prepared_int/orders_1000_seed_42",
+      "database": "olist_pilot_reference",
+      "status": "passed",
+      "rows": 5123,
+      "preflight_seconds": 0.8096875780029222,
+      "schema_seconds": 0.47334963403409347,
+      "insert_seconds": 0.4399466210161336,
+      "readback": {
+        "customers": {
+          "expected_rows": 1000,
+          "stored_rows": 1000,
+          "missing_keys": 0,
+          "extra_keys": 0,
+          "mismatched_rows": 0
+        },
+        "products": {
+          "expected_rows": 935,
+          "stored_rows": 935,
+          "missing_keys": 0,
+          "extra_keys": 0,
+          "mismatched_rows": 0
+        },
+        "orders": {
+          "expected_rows": 1000,
+          "stored_rows": 1000,
+          "missing_keys": 0,
+          "extra_keys": 0,
+          "mismatched_rows": 0
+        },
+        "order_items": {
+          "expected_rows": 1135,
+          "stored_rows": 1135,
+          "missing_keys": 0,
+          "extra_keys": 0,
+          "mismatched_rows": 0
+        },
+        "order_payments": {
+          "expected_rows": 1053,
+          "stored_rows": 1053,
+          "missing_keys": 0,
+          "extra_keys": 0,
+          "mismatched_rows": 0
+        }
+      },
+      "sql_validation": {
+        "row_counts": {
+          "customers": 1000,
+          "products": 935,
+          "orders": 1000,
+          "order_items": 1135,
+          "order_payments": 1053
+        },
+        "primary_key_duplicates": {
+          "customers": 0,
+          "products": 0,
+          "orders": 0,
+          "order_items": 0,
+          "order_payments": 0
+        },
+        "foreign_keys": {
+          "orders.customer_id": {
+            "orphan_rows": 0,
+            "null_rows": 0
+          },
+          "order_items.order_id": {
+            "orphan_rows": 0,
+            "null_rows": 0
+          },
+          "order_items.product_id": {
+            "orphan_rows": 0,
+            "null_rows": 0
+          },
+          "order_payments.order_id": {
+            "orphan_rows": 0,
+            "null_rows": 0
+          }
+        },
+        "sql_scenarios": {
+          "orders_without_items": 6,
+          "orders_without_payments": 0,
+          "orders_with_multiple_items": 98,
+          "orders_with_repeated_products": 71,
+          "financial_evaluable_orders": 994,
+          "financial_discrepancies": 1
+        }
+      },
+      "constraint_probes": {
+        "duplicate_pk": {
+          "rejected": true,
+          "mysql_error_code": 1062
+        },
+        "orphan_fk": {
+          "rejected": true,
+          "mysql_error_code": 1452
+        },
+        "null_pk": {
+          "rejected": true,
+          "mysql_error_code": 1048
+        }
+      },
+      "validation_seconds": 0.3590679100016132,
+      "commit_seconds": 0.013371662003919482,
+      "committed_readback": {
+        "customers": {
+          "expected_rows": 1000,
+          "stored_rows": 1000,
+          "missing_keys": 0,
+          "extra_keys": 0,
+          "mismatched_rows": 0
+        },
+        "products": {
+          "expected_rows": 935,
+          "stored_rows": 935,
+          "missing_keys": 0,
+          "extra_keys": 0,
+          "mismatched_rows": 0
+        },
+        "orders": {
+          "expected_rows": 1000,
+          "stored_rows": 1000,
+          "missing_keys": 0,
+          "extra_keys": 0,
+          "mismatched_rows": 0
+        },
+        "order_items": {
+          "expected_rows": 1135,
+          "stored_rows": 1135,
+          "missing_keys": 0,
+          "extra_keys": 0,
+          "mismatched_rows": 0
+        },
+        "order_payments": {
+          "expected_rows": 1053,
+          "stored_rows": 1053,
+          "missing_keys": 0,
+          "extra_keys": 0,
+          "mismatched_rows": 0
+        }
+      }
+    },
+    "masked": {
+      "source": "/mnt/c/Master-Thesis-Prototype/master_prototype/results/postprocessing_int/orders_1000_seed_42/run_1795818338890137504/masked/repaired",
+      "database": "olist_pilot_masked",
+      "status": "passed",
+      "rows": 5123,
+      "preflight_seconds": 0.6333021789905615,
+      "schema_seconds": 0.31109506502980366,
+      "insert_seconds": 0.43404214800102636,
+      "readback": {
+        "customers": {
+          "expected_rows": 1000,
+          "stored_rows": 1000,
+          "missing_keys": 0,
+          "extra_keys": 0,
+          "mismatched_rows": 0
+        },
+        "products": {
+          "expected_rows": 935,
+          "stored_rows": 935,
+          "missing_keys": 0,
+          "extra_keys": 0,
+          "mismatched_rows": 0
+        },
+        "orders": {
+          "expected_rows": 1000,
+          "stored_rows": 1000,
+          "missing_keys": 0,
+          "extra_keys": 0,
+          "mismatched_rows": 0
+        },
+        "order_items": {
+          "expected_rows": 1135,
+          "stored_rows": 1135,
+          "missing_keys": 0,
+          "extra_keys": 0,
+          "mismatched_rows": 0
+        },
+        "order_payments": {
+          "expected_rows": 1053,
+          "stored_rows": 1053,
+          "missing_keys": 0,
+          "extra_keys": 0,
+          "mismatched_rows": 0
+        }
+      },
+      "sql_validation": {
+        "row_counts": {
+          "customers": 1000,
+          "products": 935,
+          "orders": 1000,
+          "order_items": 1135,
+          "order_payments": 1053
+        },
+        "primary_key_duplicates": {
+          "customers": 0,
+          "products": 0,
+          "orders": 0,
+          "order_items": 0,
+          "order_payments": 0
+        },
+        "foreign_keys": {
+          "orders.customer_id": {
+            "orphan_rows": 0,
+            "null_rows": 0
+          },
+          "order_items.order_id": {
+            "orphan_rows": 0,
+            "null_rows": 0
+          },
+          "order_items.product_id": {
+            "orphan_rows": 0,
+            "null_rows": 0
+          },
+          "order_payments.order_id": {
+            "orphan_rows": 0,
+            "null_rows": 0
+          }
+        },
+        "sql_scenarios": {
+          "orders_without_items": 6,
+          "orders_without_payments": 0,
+          "orders_with_multiple_items": 98,
+          "orders_with_repeated_products": 71,
+          "financial_evaluable_orders": 994,
+          "financial_discrepancies": 1
+        }
+      },
+      "constraint_probes": {
+        "duplicate_pk": {
+          "rejected": true,
+          "mysql_error_code": 1062
+        },
+        "orphan_fk": {
+          "rejected": true,
+          "mysql_error_code": 1452
+        },
+        "null_pk": {
+          "rejected": true,
+          "mysql_error_code": 1048
+        }
+      },
+      "validation_seconds": 0.3335316360462457,
+      "commit_seconds": 0.013914718001615256,
+      "committed_readback": {
+        "customers": {
+          "expected_rows": 1000,
+          "stored_rows": 1000,
+          "missing_keys": 0,
+          "extra_keys": 0,
+          "mismatched_rows": 0
+        },
+        "products": {
+          "expected_rows": 935,
+          "stored_rows": 935,
+          "missing_keys": 0,
+          "extra_keys": 0,
+          "mismatched_rows": 0
+        },
+        "orders": {
+          "expected_rows": 1000,
+          "stored_rows": 1000,
+          "missing_keys": 0,
+          "extra_keys": 0,
+          "mismatched_rows": 0
+        },
+        "order_items": {
+          "expected_rows": 1135,
+          "stored_rows": 1135,
+          "missing_keys": 0,
+          "extra_keys": 0,
+          "mismatched_rows": 0
+        },
+        "order_payments": {
+          "expected_rows": 1053,
+          "stored_rows": 1053,
+          "missing_keys": 0,
+          "extra_keys": 0,
+          "mismatched_rows": 0
+        }
+      }
+    },
+    "hma": {
+      "source": "/mnt/c/Master-Thesis-Prototype/master_prototype/results/postprocessing_int/orders_1000_seed_42/run_1795818338890137504/hma/repaired",
+      "database": "olist_pilot_hma",
+      "status": "passed",
+      "rows": 5123,
+      "preflight_seconds": 0.6335512519581243,
+      "schema_seconds": 0.3446545050246641,
+      "insert_seconds": 0.31723164196591824,
+      "readback": {
+        "customers": {
+          "expected_rows": 1000,
+          "stored_rows": 1000,
+          "missing_keys": 0,
+          "extra_keys": 0,
+          "mismatched_rows": 0
+        },
+        "products": {
+          "expected_rows": 935,
+          "stored_rows": 935,
+          "missing_keys": 0,
+          "extra_keys": 0,
+          "mismatched_rows": 0
+        },
+        "orders": {
+          "expected_rows": 1000,
+          "stored_rows": 1000,
+          "missing_keys": 0,
+          "extra_keys": 0,
+          "mismatched_rows": 0
+        },
+        "order_items": {
+          "expected_rows": 1135,
+          "stored_rows": 1135,
+          "missing_keys": 0,
+          "extra_keys": 0,
+          "mismatched_rows": 0
+        },
+        "order_payments": {
+          "expected_rows": 1053,
+          "stored_rows": 1053,
+          "missing_keys": 0,
+          "extra_keys": 0,
+          "mismatched_rows": 0
+        }
+      },
+      "sql_validation": {
+        "row_counts": {
+          "customers": 1000,
+          "products": 935,
+          "orders": 1000,
+          "order_items": 1135,
+          "order_payments": 1053
+        },
+        "primary_key_duplicates": {
+          "customers": 0,
+          "products": 0,
+          "orders": 0,
+          "order_items": 0,
+          "order_payments": 0
+        },
+        "foreign_keys": {
+          "orders.customer_id": {
+            "orphan_rows": 0,
+            "null_rows": 0
+          },
+          "order_items.order_id": {
+            "orphan_rows": 0,
+            "null_rows": 0
+          },
+          "order_items.product_id": {
+            "orphan_rows": 0,
+            "null_rows": 0
+          },
+          "order_payments.order_id": {
+            "orphan_rows": 0,
+            "null_rows": 0
+          }
+        },
+        "sql_scenarios": {
+          "orders_without_items": 117,
+          "orders_without_payments": 0,
+          "orders_with_multiple_items": 247,
+          "orders_with_repeated_products": 11,
+          "financial_evaluable_orders": 883,
+          "financial_discrepancies": 883
+        }
+      },
+      "constraint_probes": {
+        "duplicate_pk": {
+          "rejected": true,
+          "mysql_error_code": 1062
+        },
+        "orphan_fk": {
+          "rejected": true,
+          "mysql_error_code": 1452
+        },
+        "null_pk": {
+          "rejected": true,
+          "mysql_error_code": 1048
+        }
+      },
+      "validation_seconds": 0.205051178985741,
+      "commit_seconds": 0.012240084004588425,
+      "committed_readback": {
+        "customers": {
+          "expected_rows": 1000,
+          "stored_rows": 1000,
+          "missing_keys": 0,
+          "extra_keys": 0,
+          "mismatched_rows": 0
+        },
+        "products": {
+          "expected_rows": 935,
+          "stored_rows": 935,
+          "missing_keys": 0,
+          "extra_keys": 0,
+          "mismatched_rows": 0
+        },
+        "orders": {
+          "expected_rows": 1000,
+          "stored_rows": 1000,
+          "missing_keys": 0,
+          "extra_keys": 0,
+          "mismatched_rows": 0
+        },
+        "order_items": {
+          "expected_rows": 1135,
+          "stored_rows": 1135,
+          "missing_keys": 0,
+          "extra_keys": 0,
+          "mismatched_rows": 0
+        },
+        "order_payments": {
+          "expected_rows": 1053,
+          "stored_rows": 1053,
+          "missing_keys": 0,
+          "extra_keys": 0,
+          "mismatched_rows": 0
+        }
+      }
+    },
+    "relsynth": {
+      "source": "/mnt/c/Master-Thesis-Prototype/master_prototype/results/postprocessing_int/orders_1000_seed_42/run_1795818338890137504/relsynth/repaired",
+      "database": "olist_pilot_relsynth",
+      "status": "passed",
+      "rows": 5128,
+      "preflight_seconds": 0.8055441229953431,
+      "schema_seconds": 0.3111000250210054,
+      "insert_seconds": 0.39121169998543337,
+      "readback": {
+        "customers": {
+          "expected_rows": 1000,
+          "stored_rows": 1000,
+          "missing_keys": 0,
+          "extra_keys": 0,
+          "mismatched_rows": 0
+        },
+        "products": {
+          "expected_rows": 935,
+          "stored_rows": 935,
+          "missing_keys": 0,
+          "extra_keys": 0,
+          "mismatched_rows": 0
+        },
+        "orders": {
+          "expected_rows": 1000,
+          "stored_rows": 1000,
+          "missing_keys": 0,
+          "extra_keys": 0,
+          "mismatched_rows": 0
+        },
+        "order_items": {
+          "expected_rows": 1132,
+          "stored_rows": 1132,
+          "missing_keys": 0,
+          "extra_keys": 0,
+          "mismatched_rows": 0
+        },
+        "order_payments": {
+          "expected_rows": 1061,
+          "stored_rows": 1061,
+          "missing_keys": 0,
+          "extra_keys": 0,
+          "mismatched_rows": 0
+        }
+      },
+      "sql_validation": {
+        "row_counts": {
+          "customers": 1000,
+          "products": 935,
+          "orders": 1000,
+          "order_items": 1132,
+          "order_payments": 1061
+        },
+        "primary_key_duplicates": {
+          "customers": 0,
+          "products": 0,
+          "orders": 0,
+          "order_items": 0,
+          "order_payments": 0
+        },
+        "foreign_keys": {
+          "orders.customer_id": {
+            "orphan_rows": 0,
+            "null_rows": 0
+          },
+          "order_items.order_id": {
+            "orphan_rows": 0,
+            "null_rows": 0
+          },
+          "order_items.product_id": {
+            "orphan_rows": 0,
+            "null_rows": 0
+          },
+          "order_payments.order_id": {
+            "orphan_rows": 0,
+            "null_rows": 0
+          }
+        },
+        "sql_scenarios": {
+          "orders_without_items": 9,
+          "orders_without_payments": 6,
+          "orders_with_multiple_items": 122,
+          "orders_with_repeated_products": 0,
+          "financial_evaluable_orders": 985,
+          "financial_discrepancies": 984
+        }
+      },
+      "constraint_probes": {
+        "duplicate_pk": {
+          "rejected": true,
+          "mysql_error_code": 1062
+        },
+        "orphan_fk": {
+          "rejected": true,
+          "mysql_error_code": 1452
+        },
+        "null_pk": {
+          "rejected": true,
+          "mysql_error_code": 1048
+        }
+      },
+      "validation_seconds": 0.2366110939765349,
+      "commit_seconds": 0.010184169979766011,
+      "committed_readback": {
+        "customers": {
+          "expected_rows": 1000,
+          "stored_rows": 1000,
+          "missing_keys": 0,
+          "extra_keys": 0,
+          "mismatched_rows": 0
+        },
+        "products": {
+          "expected_rows": 935,
+          "stored_rows": 935,
+          "missing_keys": 0,
+          "extra_keys": 0,
+          "mismatched_rows": 0
+        },
+        "orders": {
+          "expected_rows": 1000,
+          "stored_rows": 1000,
+          "missing_keys": 0,
+          "extra_keys": 0,
+          "mismatched_rows": 0
+        },
+        "order_items": {
+          "expected_rows": 1132,
+          "stored_rows": 1132,
+          "missing_keys": 0,
+          "extra_keys": 0,
+          "mismatched_rows": 0
+        },
+        "order_payments": {
+          "expected_rows": 1061,
+          "stored_rows": 1061,
+          "missing_keys": 0,
+          "extra_keys": 0,
+          "mismatched_rows": 0
+        }
+      }
+    },
+    "argn": {
+      "source": "/mnt/c/Master-Thesis-Prototype/master_prototype/results/postprocessing_int/orders_1000_seed_42/run_1795818338890137504/argn/repaired",
+      "database": "olist_pilot_argn",
+      "status": "passed",
+      "rows": 5082,
+      "preflight_seconds": 0.7725568919559009,
+      "schema_seconds": 0.3389433929696679,
+      "insert_seconds": 0.4939435700071044,
+      "readback": {
+        "customers": {
+          "expected_rows": 1000,
+          "stored_rows": 1000,
+          "missing_keys": 0,
+          "extra_keys": 0,
+          "mismatched_rows": 0
+        },
+        "products": {
+          "expected_rows": 935,
+          "stored_rows": 935,
+          "missing_keys": 0,
+          "extra_keys": 0,
+          "mismatched_rows": 0
+        },
+        "orders": {
+          "expected_rows": 1000,
+          "stored_rows": 1000,
+          "missing_keys": 0,
+          "extra_keys": 0,
+          "mismatched_rows": 0
+        },
+        "order_items": {
+          "expected_rows": 1089,
+          "stored_rows": 1089,
+          "missing_keys": 0,
+          "extra_keys": 0,
+          "mismatched_rows": 0
+        },
+        "order_payments": {
+          "expected_rows": 1058,
+          "stored_rows": 1058,
+          "missing_keys": 0,
+          "extra_keys": 0,
+          "mismatched_rows": 0
+        }
+      },
+      "sql_validation": {
+        "row_counts": {
+          "customers": 1000,
+          "products": 935,
+          "orders": 1000,
+          "order_items": 1089,
+          "order_payments": 1058
+        },
+        "primary_key_duplicates": {
+          "customers": 0,
+          "products": 0,
+          "orders": 0,
+          "order_items": 0,
+          "order_payments": 0
+        },
+        "foreign_keys": {
+          "orders.customer_id": {
+            "orphan_rows": 0,
+            "null_rows": 0
+          },
+          "order_items.order_id": {
+            "orphan_rows": 0,
+            "null_rows": 0
+          },
+          "order_items.product_id": {
+            "orphan_rows": 0,
+            "null_rows": 0
+          },
+          "order_payments.order_id": {
+            "orphan_rows": 0,
+            "null_rows": 0
+          }
+        },
+        "sql_scenarios": {
+          "orders_without_items": 4,
+          "orders_without_payments": 0,
+          "orders_with_multiple_items": 61,
+          "orders_with_repeated_products": 0,
+          "financial_evaluable_orders": 996,
+          "financial_discrepancies": 996
+        }
+      },
+      "constraint_probes": {
+        "duplicate_pk": {
+          "rejected": true,
+          "mysql_error_code": 1062
+        },
+        "orphan_fk": {
+          "rejected": true,
+          "mysql_error_code": 1452
+        },
+        "null_pk": {
+          "rejected": true,
+          "mysql_error_code": 1048
+        }
+      },
+      "validation_seconds": 0.3077248189947568,
+      "commit_seconds": 0.011185801005922258,
+      "committed_readback": {
+        "customers": {
+          "expected_rows": 1000,
+          "stored_rows": 1000,
+          "missing_keys": 0,
+          "extra_keys": 0,
+          "mismatched_rows": 0
+        },
+        "products": {
+          "expected_rows": 935,
+          "stored_rows": 935,
+          "missing_keys": 0,
+          "extra_keys": 0,
+          "mismatched_rows": 0
+        },
+        "orders": {
+          "expected_rows": 1000,
+          "stored_rows": 1000,
+          "missing_keys": 0,
+          "extra_keys": 0,
+          "mismatched_rows": 0
+        },
+        "order_items": {
+          "expected_rows": 1089,
+          "stored_rows": 1089,
+          "missing_keys": 0,
+          "extra_keys": 0,
+          "mismatched_rows": 0
+        },
+        "order_payments": {
+          "expected_rows": 1058,
+          "stored_rows": 1058,
+          "missing_keys": 0,
+          "extra_keys": 0,
+          "mismatched_rows": 0
+        }
+      }
+    },
+    "grdm": {
+      "source": "/mnt/c/Master-Thesis-Prototype/master_prototype/results/postprocessing_int/orders_1000_seed_42/run_1795818338890137504/grdm/repaired",
+      "database": "olist_pilot_grdm",
+      "status": "passed",
+      "rows": 5136,
+      "preflight_seconds": 0.646135326998774,
+      "schema_seconds": 0.27664279099553823,
+      "insert_seconds": 0.27789459499763325,
+      "readback": {
+        "customers": {
+          "expected_rows": 1000,
+          "stored_rows": 1000,
+          "missing_keys": 0,
+          "extra_keys": 0,
+          "mismatched_rows": 0
+        },
+        "products": {
+          "expected_rows": 935,
+          "stored_rows": 935,
+          "missing_keys": 0,
+          "extra_keys": 0,
+          "mismatched_rows": 0
+        },
+        "orders": {
+          "expected_rows": 1000,
+          "stored_rows": 1000,
+          "missing_keys": 0,
+          "extra_keys": 0,
+          "mismatched_rows": 0
+        },
+        "order_items": {
+          "expected_rows": 1147,
+          "stored_rows": 1147,
+          "missing_keys": 0,
+          "extra_keys": 0,
+          "mismatched_rows": 0
+        },
+        "order_payments": {
+          "expected_rows": 1054,
+          "stored_rows": 1054,
+          "missing_keys": 0,
+          "extra_keys": 0,
+          "mismatched_rows": 0
+        }
+      },
+      "sql_validation": {
+        "row_counts": {
+          "customers": 1000,
+          "products": 935,
+          "orders": 1000,
+          "order_items": 1147,
+          "order_payments": 1054
+        },
+        "primary_key_duplicates": {
+          "customers": 0,
+          "products": 0,
+          "orders": 0,
+          "order_items": 0,
+          "order_payments": 0
+        },
+        "foreign_keys": {
+          "orders.customer_id": {
+            "orphan_rows": 0,
+            "null_rows": 0
+          },
+          "order_items.order_id": {
+            "orphan_rows": 0,
+            "null_rows": 0
+          },
+          "order_items.product_id": {
+            "orphan_rows": 0,
+            "null_rows": 0
+          },
+          "order_payments.order_id": {
+            "orphan_rows": 0,
+            "null_rows": 0
+          }
+        },
+        "sql_scenarios": {
+          "orders_without_items": 4,
+          "orders_without_payments": 0,
+          "orders_with_multiple_items": 99,
+          "orders_with_repeated_products": 0,
+          "financial_evaluable_orders": 996,
+          "financial_discrepancies": 996
+        }
+      },
+      "constraint_probes": {
+        "duplicate_pk": {
+          "rejected": true,
+          "mysql_error_code": 1062
+        },
+        "orphan_fk": {
+          "rejected": true,
+          "mysql_error_code": 1452
+        },
+        "null_pk": {
+          "rejected": true,
+          "mysql_error_code": 1048
+        }
+      },
+      "validation_seconds": 0.19539956096559763,
+      "commit_seconds": 0.01117971702478826,
+      "committed_readback": {
+        "customers": {
+          "expected_rows": 1000,
+          "stored_rows": 1000,
+          "missing_keys": 0,
+          "extra_keys": 0,
+          "mismatched_rows": 0
+        },
+        "products": {
+          "expected_rows": 935,
+          "stored_rows": 935,
+          "missing_keys": 0,
+          "extra_keys": 0,
+          "mismatched_rows": 0
+        },
+        "orders": {
+          "expected_rows": 1000,
+          "stored_rows": 1000,
+          "missing_keys": 0,
+          "extra_keys": 0,
+          "mismatched_rows": 0
+        },
+        "order_items": {
+          "expected_rows": 1147,
+          "stored_rows": 1147,
+          "missing_keys": 0,
+          "extra_keys": 0,
+          "mismatched_rows": 0
+        },
+        "order_payments": {
+          "expected_rows": 1054,
+          "stored_rows": 1054,
+          "missing_keys": 0,
+          "extra_keys": 0,
+          "mismatched_rows": 0
+        }
+      }
+    }
+  },
+  "session": {
+    "version": "8.4.8",
+    "sql_mode": "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION",
+    "foreign_key_checks": 1,
+    "unique_checks": 1
+  }
+}

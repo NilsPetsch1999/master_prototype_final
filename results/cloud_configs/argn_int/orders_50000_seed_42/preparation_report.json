@@ -1,0 +1,194 @@
+{
+  "dataset": "orders_50000_seed_42",
+  "reference_directory": "/workspace/master_prototype/data/prepared_int/orders_50000_seed_42",
+  "subset_seed": 42,
+  "training_seed": 42,
+  "generation_seed": 42,
+  "tables": {
+    "customers": {
+      "rows": 50000,
+      "original_columns": [
+        "customer_id",
+        "customer_unique_id",
+        "customer_zip_code_prefix",
+        "customer_city",
+        "customer_state"
+      ],
+      "training_columns": [
+        "customer_id",
+        "customer_unique_id",
+        "customer_zip_code_prefix",
+        "customer_city",
+        "customer_state"
+      ],
+      "primary_key": "customer_id",
+      "foreign_keys": [],
+      "dtypes": {
+        "customer_id": "int64",
+        "customer_unique_id": "string",
+        "customer_zip_code_prefix": "string",
+        "customer_city": "string",
+        "customer_state": "string"
+      }
+    },
+    "orders": {
+      "rows": 50000,
+      "original_columns": [
+        "order_id",
+        "customer_id",
+        "order_status",
+        "order_purchase_timestamp",
+        "order_approved_at",
+        "order_delivered_carrier_date",
+        "order_delivered_customer_date",
+        "order_estimated_delivery_date"
+      ],
+      "training_columns": [
+        "order_id",
+        "customer_id",
+        "order_status",
+        "order_purchase_timestamp",
+        "order_approved_at",
+        "order_delivered_carrier_date",
+        "order_delivered_customer_date",
+        "order_estimated_delivery_date"
+      ],
+      "primary_key": "order_id",
+      "foreign_keys": [
+        {
+          "column": "customer_id",
+          "referenced_table": "customers",
+          "is_context": true
+        }
+      ],
+      "dtypes": {
+        "order_id": "int64",
+        "customer_id": "int64",
+        "order_status": "string",
+        "order_purchase_timestamp": "datetime64[ns]",
+        "order_approved_at": "datetime64[ns]",
+        "order_delivered_carrier_date": "datetime64[ns]",
+        "order_delivered_customer_date": "datetime64[ns]",
+        "order_estimated_delivery_date": "datetime64[ns]"
+      }
+    },
+    "products": {
+      "rows": 21428,
+      "original_columns": [
+        "product_id",
+        "product_category_name",
+        "product_name_lenght",
+        "product_description_lenght",
+        "product_photos_qty",
+        "product_weight_g",
+        "product_length_cm",
+        "product_height_cm",
+        "product_width_cm"
+      ],
+      "training_columns": [
+        "product_id",
+        "product_category_name",
+        "product_name_lenght",
+        "product_description_lenght",
+        "product_photos_qty",
+        "product_weight_g",
+        "product_length_cm",
+        "product_height_cm",
+        "product_width_cm"
+      ],
+      "primary_key": "product_id",
+      "foreign_keys": [],
+      "dtypes": {
+        "product_id": "int64",
+        "product_category_name": "string",
+        "product_name_lenght": "float64",
+        "product_description_lenght": "float64",
+        "product_photos_qty": "float64",
+        "product_weight_g": "float64",
+        "product_length_cm": "float64",
+        "product_height_cm": "float64",
+        "product_width_cm": "float64"
+      }
+    },
+    "order_items": {
+      "rows": 56431,
+      "original_columns": [
+        "order_id",
+        "order_item_id",
+        "product_id",
+        "seller_id",
+        "shipping_limit_date",
+        "price",
+        "freight_value"
+      ],
+      "training_columns": [
+        "order_id",
+        "order_item_id",
+        "product_id",
+        "seller_id",
+        "shipping_limit_date",
+        "price",
+        "freight_value",
+        "synthetic_item_id"
+      ],
+      "primary_key": "synthetic_item_id",
+      "foreign_keys": [
+        {
+          "column": "order_id",
+          "referenced_table": "orders",
+          "is_context": true
+        },
+        {
+          "column": "product_id",
+          "referenced_table": "products",
+          "is_context": false
+        }
+      ],
+      "dtypes": {
+        "order_id": "int64",
+        "order_item_id": "int64",
+        "product_id": "int64",
+        "seller_id": "string",
+        "shipping_limit_date": "datetime64[ns]",
+        "price": "float64",
+        "freight_value": "float64",
+        "synthetic_item_id": "int64"
+      }
+    },
+    "order_payments": {
+      "rows": 52343,
+      "original_columns": [
+        "order_id",
+        "payment_sequential",
+        "payment_type",
+        "payment_installments",
+        "payment_value"
+      ],
+      "training_columns": [
+        "order_id",
+        "payment_sequential",
+        "payment_type",
+        "payment_installments",
+        "payment_value",
+        "synthetic_payment_id"
+      ],
+      "primary_key": "synthetic_payment_id",
+      "foreign_keys": [
+        {
+          "column": "order_id",
+          "referenced_table": "orders",
+          "is_context": true
+        }
+      ],
+      "dtypes": {
+        "order_id": "int64",
+        "payment_sequential": "int64",
+        "payment_type": "string",
+        "payment_installments": "int64",
+        "payment_value": "float64",
+        "synthetic_payment_id": "int64"
+      }
+    }
+  },
+  "total_rows": 230202
+}

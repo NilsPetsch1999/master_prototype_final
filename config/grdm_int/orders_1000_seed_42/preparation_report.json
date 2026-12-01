@@ -1,0 +1,40 @@
+{
+  "customers": {
+    "rows": 1000,
+    "encoded_columns": 5,
+    "original_nulls": {}
+  },
+  "products": {
+    "rows": 935,
+    "encoded_columns": 12,
+    "original_nulls": {
+      "product_category_name": 11,
+      "product_name_lenght": 11,
+      "product_description_lenght": 11,
+      "product_photos_qty": 11
+    }
+  },
+  "orders": {
+    "rows": 1000,
+    "encoded_columns": 11,
+    "original_nulls": {
+      "order_approved_at": 3,
+      "order_delivered_carrier_date": 15,
+      "order_delivered_customer_date": 23
+    }
+  },
+  "order_items": {
+    "rows": 1135,
+    "encoded_columns": 8,
+    "original_nulls": {}
+  },
+  "order_payments": {
+    "rows": 1053,
+    "encoded_columns": 6,
+    "original_nulls": {}
+  },
+  "repeated_order_product_pairs": {
+    "duplicate_rows_beyond_first": 100,
+    "rows_in_repeated_pairs": 172
+  }
+}

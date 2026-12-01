@@ -1,0 +1,72 @@
+{
+  "method": "HMA",
+  "sdv_version": "1.17.0",
+  "pandas_version": "2.2.3",
+  "run_id": "1795485795083538000",
+  "started_at": "2026-11-24T03:03:15.084039",
+  "requested_orders": 1000,
+  "subset_seed": 42,
+  "scale": 1.0,
+  "status": "completed",
+  "timings_seconds": {
+    "data_preparation": 0.12057919998187572,
+    "metadata_validation": 6.826834500010591,
+    "initialization": 0.036572600016370416,
+    "training": 134.71574780001538,
+    "generation": 148.4788207000238,
+    "raw_save": 0.04019490000791848,
+    "schema_restoration": 0.004236100008711219,
+    "validation": 0.006402099970728159,
+    "restored_save": 0.043562699982430786,
+    "total": 290.27577890001703
+  },
+  "training_rows": {
+    "customers": 1000,
+    "orders": 1000,
+    "products": 935,
+    "order_items": 1135,
+    "order_payments": 1053
+  },
+  "generated_rows": {
+    "products": 935,
+    "order_items": 1135,
+    "customers": 1000,
+    "orders": 1000,
+    "order_payments": 1053
+  },
+  "validation": {
+    "customers": {
+      "rows": 1000,
+      "duplicate_keys": 0,
+      "null_keys": 0
+    },
+    "orders": {
+      "rows": 1000,
+      "duplicate_keys": 0,
+      "null_keys": 0,
+      "invalid_customer_id": 0
+    },
+    "products": {
+      "rows": 935,
+      "duplicate_keys": 0,
+      "null_keys": 0
+    },
+    "order_items": {
+      "rows": 1135,
+      "duplicate_keys": 157,
+      "null_keys": 0,
+      "invalid_order_id": 0,
+      "invalid_product_id": 0
+    },
+    "order_payments": {
+      "rows": 1053,
+      "duplicate_keys": 47,
+      "null_keys": 0,
+      "invalid_order_id": 0
+    }
+  },
+  "integrity_valid": false,
+  "total_training_rows": 5123,
+  "total_generated_rows": 5123,
+  "finished_at": "2026-11-24T03:08:05.359928"
+}

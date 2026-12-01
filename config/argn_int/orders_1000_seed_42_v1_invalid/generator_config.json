@@ -1,0 +1,223 @@
+{
+  "name": "olist_argn_int_1000",
+  "description": "Olist relational integer pilot",
+  "random_state": 42,
+  "tables": [
+    {
+      "name": "customers",
+      "data": "/mnt/c/Master-Thesis-Prototype/master_prototype/config/argn_int/orders_1000_seed_42/training_data/customers.parquet",
+      "primary_key": "customer_id",
+      "foreign_keys": [],
+      "columns": [
+        {
+          "name": "customer_unique_id",
+          "model_encoding_type": "TABULAR_CATEGORICAL"
+        },
+        {
+          "name": "customer_zip_code_prefix",
+          "model_encoding_type": "TABULAR_CATEGORICAL"
+        },
+        {
+          "name": "customer_city",
+          "model_encoding_type": "TABULAR_CATEGORICAL"
+        },
+        {
+          "name": "customer_state",
+          "model_encoding_type": "TABULAR_CATEGORICAL"
+        }
+      ],
+      "tabular_model_configuration": {
+        "max_training_time": 10,
+        "max_epochs": 100,
+        "max_sequence_window": 100,
+        "enable_flexible_generation": true,
+        "value_protection": false,
+        "differential_privacy": null,
+        "enable_model_report": true
+      }
+    },
+    {
+      "name": "orders",
+      "data": "/mnt/c/Master-Thesis-Prototype/master_prototype/config/argn_int/orders_1000_seed_42/training_data/orders.parquet",
+      "primary_key": "order_id",
+      "foreign_keys": [
+        {
+          "column": "customer_id",
+          "referenced_table": "customers",
+          "is_context": true
+        }
+      ],
+      "columns": [
+        {
+          "name": "order_status",
+          "model_encoding_type": "TABULAR_CATEGORICAL"
+        },
+        {
+          "name": "order_purchase_timestamp",
+          "model_encoding_type": "TABULAR_DATETIME"
+        },
+        {
+          "name": "order_approved_at",
+          "model_encoding_type": "TABULAR_DATETIME"
+        },
+        {
+          "name": "order_delivered_carrier_date",
+          "model_encoding_type": "TABULAR_DATETIME"
+        },
+        {
+          "name": "order_delivered_customer_date",
+          "model_encoding_type": "TABULAR_DATETIME"
+        },
+        {
+          "name": "order_estimated_delivery_date",
+          "model_encoding_type": "TABULAR_DATETIME"
+        }
+      ],
+      "tabular_model_configuration": {
+        "max_training_time": 10,
+        "max_epochs": 100,
+        "max_sequence_window": 100,
+        "enable_flexible_generation": true,
+        "value_protection": false,
+        "differential_privacy": null,
+        "enable_model_report": true
+      }
+    },
+    {
+      "name": "products",
+      "data": "/mnt/c/Master-Thesis-Prototype/master_prototype/config/argn_int/orders_1000_seed_42/training_data/products.parquet",
+      "primary_key": "product_id",
+      "foreign_keys": [],
+      "columns": [
+        {
+          "name": "product_category_name",
+          "model_encoding_type": "TABULAR_CATEGORICAL"
+        },
+        {
+          "name": "product_name_lenght",
+          "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+        },
+        {
+          "name": "product_description_lenght",
+          "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+        },
+        {
+          "name": "product_photos_qty",
+          "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+        },
+        {
+          "name": "product_weight_g",
+          "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+        },
+        {
+          "name": "product_length_cm",
+          "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+        },
+        {
+          "name": "product_height_cm",
+          "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+        },
+        {
+          "name": "product_width_cm",
+          "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+        }
+      ],
+      "tabular_model_configuration": {
+        "max_training_time": 10,
+        "max_epochs": 100,
+        "max_sequence_window": 100,
+        "enable_flexible_generation": true,
+        "value_protection": false,
+        "differential_privacy": null,
+        "enable_model_report": true
+      }
+    },
+    {
+      "name": "order_items",
+      "data": "/mnt/c/Master-Thesis-Prototype/master_prototype/config/argn_int/orders_1000_seed_42/training_data/order_items.parquet",
+      "primary_key": "synthetic_item_id",
+      "foreign_keys": [
+        {
+          "column": "order_id",
+          "referenced_table": "orders",
+          "is_context": true
+        },
+        {
+          "column": "product_id",
+          "referenced_table": "products",
+          "is_context": false
+        }
+      ],
+      "columns": [
+        {
+          "name": "order_item_id",
+          "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+        },
+        {
+          "name": "seller_id",
+          "model_encoding_type": "TABULAR_CATEGORICAL"
+        },
+        {
+          "name": "shipping_limit_date",
+          "model_encoding_type": "TABULAR_DATETIME"
+        },
+        {
+          "name": "price",
+          "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+        },
+        {
+          "name": "freight_value",
+          "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+        }
+      ],
+      "tabular_model_configuration": {
+        "max_training_time": 10,
+        "max_epochs": 100,
+        "max_sequence_window": 100,
+        "enable_flexible_generation": true,
+        "value_protection": false,
+        "differential_privacy": null,
+        "enable_model_report": true
+      }
+    },
+    {
+      "name": "order_payments",
+      "data": "/mnt/c/Master-Thesis-Prototype/master_prototype/config/argn_int/orders_1000_seed_42/training_data/order_payments.parquet",
+      "primary_key": "synthetic_payment_id",
+      "foreign_keys": [
+        {
+          "column": "order_id",
+          "referenced_table": "orders",
+          "is_context": true
+        }
+      ],
+      "columns": [
+        {
+          "name": "payment_sequential",
+          "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+        },
+        {
+          "name": "payment_type",
+          "model_encoding_type": "TABULAR_CATEGORICAL"
+        },
+        {
+          "name": "payment_installments",
+          "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+        },
+        {
+          "name": "payment_value",
+          "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+        }
+      ],
+      "tabular_model_configuration": {
+        "max_training_time": 10,
+        "max_epochs": 100,
+        "max_sequence_window": 100,
+        "enable_flexible_generation": true,
+        "value_protection": false,
+        "differential_privacy": null,
+        "enable_model_report": true
+      }
+    }
+  ]
+}

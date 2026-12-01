@@ -1,0 +1,323 @@
+{
+  "method": "relsynth",
+  "run_id": "1795487714286608600",
+  "mysql_max_identifier_length": 32,
+  "columns": {
+    "customers.customer_id": {
+      "reference_rows": 1000,
+      "synthetic_rows": 1000,
+      "reference_distinct_ids": 1000,
+      "synthetic_distinct_ids": 1000,
+      "null_values": 0,
+      "minimum_length": 32,
+      "maximum_length": 34,
+      "length_distribution": {
+        "32": 99,
+        "33": 900,
+        "34": 1
+      },
+      "values_exceeding_mysql_length": 901,
+      "values_exceeding_mysql_length_percent": 90.10000000000001,
+      "values_not_matching_reference_format": 901,
+      "overlapping_distinct_ids": 1,
+      "overlapping_distinct_ids_percent": 0.1,
+      "overlapping_rows": 1,
+      "too_long_examples": [
+        "0029cdf064769cabdf3186b54d068c100",
+        "0029cdf064769cabdf3186b54d068c101",
+        "0029cdf064769cabdf3186b54d068c102",
+        "0029cdf064769cabdf3186b54d068c103",
+        "0029cdf064769cabdf3186b54d068c104"
+      ],
+      "format_violation_examples": [
+        "0029cdf064769cabdf3186b54d068c100",
+        "0029cdf064769cabdf3186b54d068c101",
+        "0029cdf064769cabdf3186b54d068c102",
+        "0029cdf064769cabdf3186b54d068c103",
+        "0029cdf064769cabdf3186b54d068c104"
+      ],
+      "overlap_examples": [
+        "0029cdf064769cabdf3186b54d068c99"
+      ]
+    },
+    "customers.customer_unique_id": {
+      "reference_rows": 1000,
+      "synthetic_rows": 1000,
+      "reference_distinct_ids": 1000,
+      "synthetic_distinct_ids": 198,
+      "null_values": 0,
+      "minimum_length": 32,
+      "maximum_length": 32,
+      "length_distribution": {
+        "32": 1000
+      },
+      "values_exceeding_mysql_length": 0,
+      "values_exceeding_mysql_length_percent": 0.0,
+      "values_not_matching_reference_format": 0,
+      "overlapping_distinct_ids": 198,
+      "overlapping_distinct_ids_percent": 100.0,
+      "overlapping_rows": 1000,
+      "too_long_examples": [],
+      "format_violation_examples": [],
+      "overlap_examples": [
+        "0181f57a87c6a2f0e0fe2807f67aef0e",
+        "04821927835e6a040f8a83ba4d54d998",
+        "04df07c295971621f8756bdc5adc90fb",
+        "071d97c65d17dd64aeb08dd196aa0c26",
+        "0a330eeeee86fe56f383e11837e7df05"
+      ]
+    },
+    "orders.order_id": {
+      "reference_rows": 1000,
+      "synthetic_rows": 1000,
+      "reference_distinct_ids": 1000,
+      "synthetic_distinct_ids": 1000,
+      "null_values": 0,
+      "minimum_length": 32,
+      "maximum_length": 35,
+      "length_distribution": {
+        "32": 9,
+        "33": 90,
+        "34": 900,
+        "35": 1
+      },
+      "values_exceeding_mysql_length": 991,
+      "values_exceeding_mysql_length_percent": 99.1,
+      "values_not_matching_reference_format": 991,
+      "overlapping_distinct_ids": 1,
+      "overlapping_distinct_ids_percent": 0.1,
+      "overlapping_rows": 1,
+      "too_long_examples": [
+        "00061f2a7bc09da83e415a52dc8a4af10",
+        "00061f2a7bc09da83e415a52dc8a4af11",
+        "00061f2a7bc09da83e415a52dc8a4af12",
+        "00061f2a7bc09da83e415a52dc8a4af13",
+        "00061f2a7bc09da83e415a52dc8a4af14"
+      ],
+      "format_violation_examples": [
+        "00061f2a7bc09da83e415a52dc8a4af10",
+        "00061f2a7bc09da83e415a52dc8a4af11",
+        "00061f2a7bc09da83e415a52dc8a4af12",
+        "00061f2a7bc09da83e415a52dc8a4af13",
+        "00061f2a7bc09da83e415a52dc8a4af14"
+      ],
+      "overlap_examples": [
+        "00061f2a7bc09da83e415a52dc8a4af1"
+      ]
+    },
+    "orders.customer_id": {
+      "reference_rows": 1000,
+      "synthetic_rows": 1000,
+      "reference_distinct_ids": 1000,
+      "synthetic_distinct_ids": 1000,
+      "null_values": 0,
+      "minimum_length": 32,
+      "maximum_length": 34,
+      "length_distribution": {
+        "32": 99,
+        "33": 900,
+        "34": 1
+      },
+      "values_exceeding_mysql_length": 901,
+      "values_exceeding_mysql_length_percent": 90.10000000000001,
+      "values_not_matching_reference_format": 901,
+      "overlapping_distinct_ids": 1,
+      "overlapping_distinct_ids_percent": 0.1,
+      "overlapping_rows": 1,
+      "too_long_examples": [
+        "0029cdf064769cabdf3186b54d068c900",
+        "0029cdf064769cabdf3186b54d068c922",
+        "0029cdf064769cabdf3186b54d068c939",
+        "0029cdf064769cabdf3186b54d068c219",
+        "0029cdf064769cabdf3186b54d068c365"
+      ],
+      "format_violation_examples": [
+        "0029cdf064769cabdf3186b54d068c900",
+        "0029cdf064769cabdf3186b54d068c922",
+        "0029cdf064769cabdf3186b54d068c939",
+        "0029cdf064769cabdf3186b54d068c219",
+        "0029cdf064769cabdf3186b54d068c365"
+      ],
+      "overlap_examples": [
+        "0029cdf064769cabdf3186b54d068c99"
+      ]
+    },
+    "products.product_id": {
+      "reference_rows": 935,
+      "synthetic_rows": 935,
+      "reference_distinct_ids": 935,
+      "synthetic_distinct_ids": 935,
+      "null_values": 0,
+      "minimum_length": 32,
+      "maximum_length": 33,
+      "length_distribution": {
+        "32": 99,
+        "33": 836
+      },
+      "values_exceeding_mysql_length": 836,
+      "values_exceeding_mysql_length_percent": 89.41176470588236,
+      "values_not_matching_reference_format": 836,
+      "overlapping_distinct_ids": 1,
+      "overlapping_distinct_ids_percent": 0.10695187165775401,
+      "overlapping_rows": 1,
+      "too_long_examples": [
+        "002959d7a0b0990fe2d69988affcbc100",
+        "002959d7a0b0990fe2d69988affcbc101",
+        "002959d7a0b0990fe2d69988affcbc102",
+        "002959d7a0b0990fe2d69988affcbc103",
+        "002959d7a0b0990fe2d69988affcbc104"
+      ],
+      "format_violation_examples": [
+        "002959d7a0b0990fe2d69988affcbc100",
+        "002959d7a0b0990fe2d69988affcbc101",
+        "002959d7a0b0990fe2d69988affcbc102",
+        "002959d7a0b0990fe2d69988affcbc103",
+        "002959d7a0b0990fe2d69988affcbc104"
+      ],
+      "overlap_examples": [
+        "002959d7a0b0990fe2d69988affcbc80"
+      ]
+    },
+    "order_items.order_id": {
+      "reference_rows": 1135,
+      "synthetic_rows": 1132,
+      "reference_distinct_ids": 994,
+      "synthetic_distinct_ids": 991,
+      "null_values": 0,
+      "minimum_length": 32,
+      "maximum_length": 35,
+      "length_distribution": {
+        "32": 10,
+        "33": 97,
+        "34": 1024,
+        "35": 1
+      },
+      "values_exceeding_mysql_length": 1122,
+      "values_exceeding_mysql_length_percent": 99.1166077738516,
+      "values_not_matching_reference_format": 1122,
+      "overlapping_distinct_ids": 1,
+      "overlapping_distinct_ids_percent": 0.10090817356205853,
+      "overlapping_rows": 1,
+      "too_long_examples": [
+        "00061f2a7bc09da83e415a52dc8a4af274",
+        "00061f2a7bc09da83e415a52dc8a4af833",
+        "00061f2a7bc09da83e415a52dc8a4af314",
+        "00061f2a7bc09da83e415a52dc8a4af857",
+        "00061f2a7bc09da83e415a52dc8a4af338"
+      ],
+      "format_violation_examples": [
+        "00061f2a7bc09da83e415a52dc8a4af274",
+        "00061f2a7bc09da83e415a52dc8a4af833",
+        "00061f2a7bc09da83e415a52dc8a4af314",
+        "00061f2a7bc09da83e415a52dc8a4af857",
+        "00061f2a7bc09da83e415a52dc8a4af338"
+      ],
+      "overlap_examples": [
+        "00061f2a7bc09da83e415a52dc8a4af1"
+      ]
+    },
+    "order_items.product_id": {
+      "reference_rows": 1135,
+      "synthetic_rows": 1132,
+      "reference_distinct_ids": 935,
+      "synthetic_distinct_ids": 850,
+      "null_values": 0,
+      "minimum_length": 32,
+      "maximum_length": 33,
+      "length_distribution": {
+        "32": 125,
+        "33": 1007
+      },
+      "values_exceeding_mysql_length": 1007,
+      "values_exceeding_mysql_length_percent": 88.95759717314488,
+      "values_not_matching_reference_format": 1007,
+      "overlapping_distinct_ids": 1,
+      "overlapping_distinct_ids_percent": 0.1176470588235294,
+      "overlapping_rows": 2,
+      "too_long_examples": [
+        "002959d7a0b0990fe2d69988affcbc490",
+        "002959d7a0b0990fe2d69988affcbc803",
+        "002959d7a0b0990fe2d69988affcbc628",
+        "002959d7a0b0990fe2d69988affcbc634",
+        "002959d7a0b0990fe2d69988affcbc650"
+      ],
+      "format_violation_examples": [
+        "002959d7a0b0990fe2d69988affcbc490",
+        "002959d7a0b0990fe2d69988affcbc803",
+        "002959d7a0b0990fe2d69988affcbc628",
+        "002959d7a0b0990fe2d69988affcbc634",
+        "002959d7a0b0990fe2d69988affcbc650"
+      ],
+      "overlap_examples": [
+        "002959d7a0b0990fe2d69988affcbc80"
+      ]
+    },
+    "order_items.seller_id": {
+      "reference_rows": 1135,
+      "synthetic_rows": 1132,
+      "reference_distinct_ids": 506,
+      "synthetic_distinct_ids": 190,
+      "null_values": 0,
+      "minimum_length": 32,
+      "maximum_length": 32,
+      "length_distribution": {
+        "32": 1132
+      },
+      "values_exceeding_mysql_length": 0,
+      "values_exceeding_mysql_length_percent": 0.0,
+      "values_not_matching_reference_format": 0,
+      "overlapping_distinct_ids": 190,
+      "overlapping_distinct_ids_percent": 100.0,
+      "overlapping_rows": 1132,
+      "too_long_examples": [],
+      "format_violation_examples": [],
+      "overlap_examples": [
+        "001cca7ae9ae17fb1caed9dfb1094831",
+        "004c9cd9d87a3c30c522c48c4fc07416",
+        "0509040ea3fe50071181bbc359eb7738",
+        "058fd0aa2bfdb2274e05e1ae971dabb6",
+        "0691148aee60ca47977c187804f935ae"
+      ]
+    },
+    "order_payments.order_id": {
+      "reference_rows": 1053,
+      "synthetic_rows": 1061,
+      "reference_distinct_ids": 1000,
+      "synthetic_distinct_ids": 994,
+      "null_values": 0,
+      "minimum_length": 32,
+      "maximum_length": 35,
+      "length_distribution": {
+        "32": 9,
+        "33": 97,
+        "34": 954,
+        "35": 1
+      },
+      "values_exceeding_mysql_length": 1052,
+      "values_exceeding_mysql_length_percent": 99.15174363807728,
+      "values_not_matching_reference_format": 1052,
+      "overlapping_distinct_ids": 1,
+      "overlapping_distinct_ids_percent": 0.1006036217303823,
+      "overlapping_rows": 1,
+      "too_long_examples": [
+        "00061f2a7bc09da83e415a52dc8a4af565",
+        "00061f2a7bc09da83e415a52dc8a4af663",
+        "00061f2a7bc09da83e415a52dc8a4af913",
+        "00061f2a7bc09da83e415a52dc8a4af912",
+        "00061f2a7bc09da83e415a52dc8a4af141"
+      ],
+      "format_violation_examples": [
+        "00061f2a7bc09da83e415a52dc8a4af565",
+        "00061f2a7bc09da83e415a52dc8a4af663",
+        "00061f2a7bc09da83e415a52dc8a4af913",
+        "00061f2a7bc09da83e415a52dc8a4af912",
+        "00061f2a7bc09da83e415a52dc8a4af141"
+      ],
+      "overlap_examples": [
+        "00061f2a7bc09da83e415a52dc8a4af1"
+      ]
+    }
+  },
+  "total_length_violations": 6810,
+  "identifier_length_compatible": false
+}

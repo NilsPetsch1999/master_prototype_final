@@ -1,0 +1,55 @@
+{
+  "status": "check_only_passed",
+  "check_only": true,
+  "postprocess_run": "run_1795818338890137504",
+  "datasets": {
+    "reference": {
+      "source": "/mnt/c/Master-Thesis-Prototype/master_prototype/data/prepared_int/orders_1000_seed_42",
+      "database": "olist_pilot_reference",
+      "status": "preflight_passed",
+      "rows": 5123,
+      "preflight_seconds": 1.3526394860236906
+    },
+    "masked": {
+      "source": "/mnt/c/Master-Thesis-Prototype/master_prototype/results/postprocessing_int/orders_1000_seed_42/run_1795818338890137504/masked/repaired",
+      "database": "olist_pilot_masked",
+      "status": "preflight_passed",
+      "rows": 5123,
+      "preflight_seconds": 0.6455960869789124
+    },
+    "hma": {
+      "source": "/mnt/c/Master-Thesis-Prototype/master_prototype/results/postprocessing_int/orders_1000_seed_42/run_1795818338890137504/hma/repaired",
+      "database": "olist_pilot_hma",
+      "status": "preflight_passed",
+      "rows": 5123,
+      "preflight_seconds": 0.755487788002938
+    },
+    "relsynth": {
+      "source": "/mnt/c/Master-Thesis-Prototype/master_prototype/results/postprocessing_int/orders_1000_seed_42/run_1795818338890137504/relsynth/repaired",
+      "database": "olist_pilot_relsynth",
+      "status": "preflight_passed",
+      "rows": 5128,
+      "preflight_seconds": 0.8371024079970084
+    },
+    "argn": {
+      "source": "/mnt/c/Master-Thesis-Prototype/master_prototype/results/postprocessing_int/orders_1000_seed_42/run_1795818338890137504/argn/repaired",
+      "database": "olist_pilot_argn",
+      "status": "preflight_passed",
+      "rows": 5082,
+      "preflight_seconds": 0.7858881700085476
+    },
+    "grdm": {
+      "source": "/mnt/c/Master-Thesis-Prototype/master_prototype/results/postprocessing_int/orders_1000_seed_42/run_1795818338890137504/grdm/repaired",
+      "database": "olist_pilot_grdm",
+      "status": "preflight_passed",
+      "rows": 5136,
+      "preflight_seconds": 0.6852812930010259
+    }
+  },
+  "session": {
+    "version": "8.4.8",
+    "sql_mode": "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION",
+    "foreign_key_checks": 1,
+    "unique_checks": 1
+  }
+}
